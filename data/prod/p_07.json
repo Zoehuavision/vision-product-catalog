@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p421",
+  "model": "MTC70A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p421"
+ },
+ {
+  "id": "p422",
+  "model": "MTC90A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p421"
+ },
+ {
+  "id": "p423",
+  "model": "MTC110A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p421"
+ },
+ {
+  "id": "p424",
+  "model": "MTC130A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p424"
+ },
+ {
+  "id": "p425",
+  "model": "MTC160A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p424"
+ },
+ {
+  "id": "p426",
+  "model": "MTC200A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p424"
+ },
+ {
+  "id": "p427",
+  "model": "MTC200A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p427"
+ },
+ {
+  "id": "p428",
+  "model": "MTC250A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p427"
+ },
+ {
+  "id": "p429",
+  "model": "MTC30A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p427"
+ },
+ {
+  "id": "p430",
+  "model": "MTC350A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p427"
+ },
+ {
+  "id": "p431",
+  "model": "RSK1101",
+  "category": "Rectifier Assembly",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p431"
+ },
+ {
+  "id": "p432",
+  "model": "RSK2001",
+  "category": "Rectifier Assembly",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p432"
+ },
+ {
+  "id": "p433",
+  "model": "RSK5001",
+  "category": "Rectifier Assembly",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p433"
+ },
+ {
+  "id": "p434",
+  "model": "RSK6001",
+  "category": "Rectifier Assembly",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p434"
+ },
+ {
+  "id": "p435",
+  "model": "VT-2",
+  "category": "Varistor",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p435"
+ },
+ {
+  "id": "p436",
+  "model": "VT-3",
+  "category": "Varistor",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p436"
+ },
+ {
+  "id": "p437",
+  "model": "VT-4",
+  "category": "Varistor",
+  "brand": "STAMFORD",
+  "page": 15,
+  "imgkey": "p437"
+ },
+ {
+  "id": "p438",
+  "model": "B-525571-2",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p438"
+ },
+ {
+  "id": "p439",
+  "model": "B-525570-2",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p438"
+ },
+ {
+  "id": "p440",
+  "model": "XT-1-25F10A",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p440"
+ },
+ {
+  "id": "p441",
+  "model": "XT-1-40F7A",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p441"
+ },
+ {
+  "id": "p442",
+  "model": "XT-1-40F12A",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p442"
+ },
+ {
+  "id": "p443",
+  "model": "XT-1-40F14A",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p443"
+ },
+ {
+  "id": "p444",
+  "model": "570-740 SERIES",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p444"
+ },
+ {
+  "id": "p445",
+  "model": "280-430 SERIES",
+  "category": "Rectifier Part",
+  "brand": "MARATHON",
+  "page": 15,
+  "imgkey": "p445"
+ },
+ {
+  "id": "p446",
+  "model": "M50100TB1600",
+  "category": "Rectifier Module",
+  "brand": "CATERPILLAR",
+  "page": 15,
+  "imgkey": "p446"
+ },
+ {
+  "id": "p447",
+  "model": "M50100THC1600",
+  "category": "Rectifier Module",
+  "brand": "CATERPILLAR",
+  "page": 15,
+  "imgkey": "p447"
+ },
+ {
+  "id": "p448",
+  "model": "M50100THA1600",
+  "category": "Rectifier Module",
+  "brand": "CATERPILLAR",
+  "page": 15,
+  "imgkey": "p448"
+ },
+ {
+  "id": "p449",
+  "model": "CK260",
+  "category": "Rectifier Module",
+  "brand": "CATERPILLAR",
+  "page": 15,
+  "imgkey": "p449"
+ },
+ {
+  "id": "p450",
+  "model": "82PF80/82PFR80",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p450"
+ },
+ {
+  "id": "p451",
+  "model": "LSA46 Diode Kit",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p451"
+ },
+ {
+  "id": "p452",
+  "model": "LSA46 Diode With Plate",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p452"
+ },
+ {
+  "id": "p453",
+  "model": "LSA46/LSA47",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p453"
+ },
+ {
+  "id": "p454",
+  "model": "82PF80/82PFR80",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p454"
+ },
+ {
+  "id": "p455",
+  "model": "LSA49 Diode Kit",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p455"
+ },
+ {
+  "id": "p456",
+  "model": "LSA49 Diode With Plate",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p456"
+ },
+ {
+  "id": "p457",
+  "model": "LSA49.1",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p457"
+ },
+ {
+  "id": "p458",
+  "model": "LSA50.1/LSA51.2/LSA52.2 Diode",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p458"
+ },
+ {
+  "id": "p459",
+  "model": "LSA50.1/LSA51.2/LSA52.2 Diode",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p459"
+ },
+ {
+  "id": "p460",
+  "model": "LSA50.1/LSA51.2/LSA52.2",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p460"
+ },
+ {
+  "id": "p461",
+  "model": "SSAYEC432",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p461"
+ },
+ {
+  "id": "p462",
+  "model": "330-25777",
+  "category": "Rotating Rectifier",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p462"
+ },
+ {
+  "id": "p463",
+  "model": "DIODE",
+  "category": "Rotating Rectifier",
+  "brand": "MECC ALTE",
+  "page": 16,
+  "imgkey": "p463"
+ },
+ {
+  "id": "p464",
+  "model": "DIODE MODULE",
+  "category": "Rotating Rectifier",
+  "brand": "MECC ALTE",
+  "page": 16,
+  "imgkey": "p464"
+ },
+ {
+  "id": "p465",
+  "model": "T30",
+  "category": "Rotating Rectifier",
+  "brand": "MECC ALTE",
+  "page": 16,
+  "imgkey": "p465"
+ },
+ {
+  "id": "p466",
+  "model": "T18",
+  "category": "Rotating Rectifier",
+  "brand": "MECC ALTE",
+  "page": 16,
+  "imgkey": "p466"
+ },
+ {
+  "id": "p467",
+  "model": "M16FA646A/M16FA647A",
+  "category": "Rotating Rectifier",
+  "brand": "MARELLI",
+  "page": 16,
+  "imgkey": "p467"
+ },
+ {
+  "id": "p468",
+  "model": "M45FA500C",
+  "category": "Rotating Rectifier",
+  "brand": "MARELLI",
+  "page": 16,
+  "imgkey": "p468"
+ },
+ {
+  "id": "p469",
+  "model": "T40",
+  "category": "Rotating Rectifier",
+  "brand": "MARELLI",
+  "page": 16,
+  "imgkey": "p469"
+ },
+ {
+  "id": "p470",
+  "model": "VT-7",
+  "category": "Varistor",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p470"
+ },
+ {
+  "id": "p471",
+  "model": "VT-8",
+  "category": "Varistor",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p471"
+ },
+ {
+  "id": "p472",
+  "model": "VT-10 Z320LP2",
+  "category": "Varistor",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p472"
+ },
+ {
+  "id": "p473",
+  "model": "VT-6",
+  "category": "Varistor",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p473"
+ },
+ {
+  "id": "p474",
+  "model": "VT-5",
+  "category": "Varistor",
+  "brand": "LEROY SOMER",
+  "page": 16,
+  "imgkey": "p474"
+ },
+ {
+  "id": "p475",
+  "model": "VT-15",
+  "category": "Varistor",
+  "brand": "MECC ALTE",
+  "page": 16,
+  "imgkey": "p475"
+ },
+ {
+  "id": "p476",
+  "model": "VT-23",
+  "category": "Varistor",
+  "brand": "MARELLI",
+  "page": 16,
+  "imgkey": "p476"
+ },
+ {
+  "id": "p477",
+  "model": "VT-22",
+  "category": "Varistor",
+  "brand": "MARELLI",
+  "page": 16,
+  "imgkey": "p477"
+ },
+ {
+  "id": "p478",
+  "model": "VT-1",
+  "category": "Varistor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p478"
+ },
+ {
+  "id": "p479",
+  "model": "VT-13",
+  "category": "Varistor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p479"
+ },
+ {
+  "id": "p480",
+  "model": "VT-17",
+  "category": "Varistor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p480"
+ }
+]
