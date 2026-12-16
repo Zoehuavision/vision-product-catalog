@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p541",
+  "model": "ZX40-12",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p541"
+ },
+ {
+  "id": "p542",
+  "model": "ZX70-12",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p542"
+ },
+ {
+  "id": "p543",
+  "model": "SKN110",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p544",
+  "model": "SKR110",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p545",
+  "model": "SKN130",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p546",
+  "model": "SKR130",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p547",
+  "model": "SKN150",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p548",
+  "model": "SKR150",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p543"
+ },
+ {
+  "id": "p549",
+  "model": "25RIA",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p549"
+ },
+ {
+  "id": "p550",
+  "model": "50RIA",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p549"
+ },
+ {
+  "id": "p551",
+  "model": "KP100",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p551"
+ },
+ {
+  "id": "p552",
+  "model": "KP120",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p551"
+ },
+ {
+  "id": "p553",
+  "model": "KP150",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p551"
+ },
+ {
+  "id": "p554",
+  "model": "KP180",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p551"
+ },
+ {
+  "id": "p555",
+  "model": "KP200",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p555"
+ },
+ {
+  "id": "p556",
+  "model": "KP220",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p555"
+ },
+ {
+  "id": "p557",
+  "model": "KP250",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p555"
+ },
+ {
+  "id": "p558",
+  "model": "KP280",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p555"
+ },
+ {
+  "id": "p559",
+  "model": "KP300",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p559"
+ },
+ {
+  "id": "p560",
+  "model": "KP320",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p559"
+ },
+ {
+  "id": "p561",
+  "model": "KP350",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p559"
+ },
+ {
+  "id": "p562",
+  "model": "KP380",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p559"
+ },
+ {
+  "id": "p563",
+  "model": "KS5",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p563"
+ },
+ {
+  "id": "p564",
+  "model": "KS10",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p563"
+ },
+ {
+  "id": "p565",
+  "model": "KS30",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p563"
+ },
+ {
+  "id": "p566",
+  "model": "KS50",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p563"
+ },
+ {
+  "id": "p567",
+  "model": "KS100",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p563"
+ },
+ {
+  "id": "p568",
+  "model": "KS120",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p568"
+ },
+ {
+  "id": "p569",
+  "model": "KS150",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p568"
+ },
+ {
+  "id": "p570",
+  "model": "KS200",
+  "category": "Thyristor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p568"
+ },
+ {
+  "id": "p571",
+  "model": "3932017",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p571"
+ },
+ {
+  "id": "p572",
+  "model": "Z3900107",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p571"
+ },
+ {
+  "id": "p573",
+  "model": "SA-3742-12",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p571"
+ },
+ {
+  "id": "p574",
+  "model": "SA-3742-24",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p571"
+ },
+ {
+  "id": "p575",
+  "model": "B7605-1115030A",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p571"
+ },
+ {
+  "id": "p576",
+  "model": "SA-4567-T",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p577",
+  "model": "SA-4569-T",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p578",
+  "model": "1503ES-12A5UC5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p579",
+  "model": "1503ES-24A5UC5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p580",
+  "model": "17454-60010",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p581",
+  "model": "16616-60010",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p576"
+ },
+ {
+  "id": "p582",
+  "model": "2370-12ESU1B5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p582"
+ },
+ {
+  "id": "p583",
+  "model": "2370-24ESU1B5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p582"
+ },
+ {
+  "id": "p584",
+  "model": "U85206452",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p584"
+ },
+ {
+  "id": "p585",
+  "model": "6670776",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p585"
+ },
+ {
+  "id": "p586",
+  "model": "16851-60011",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p585"
+ },
+ {
+  "id": "p587",
+  "model": "16851-60013",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p585"
+ },
+ {
+  "id": "p588",
+  "model": "16851-60015",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p585"
+ },
+ {
+  "id": "p589",
+  "model": "052600-4530",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p585"
+ },
+ {
+  "id": "p590",
+  "model": "3017993",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p590"
+ },
+ {
+  "id": "p591",
+  "model": "1829856C91",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p591"
+ },
+ {
+  "id": "p592",
+  "model": "26420472 12V",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p592"
+ },
+ {
+  "id": "p593",
+  "model": "26420472 24V",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p592"
+ },
+ {
+  "id": "p594",
+  "model": "366-07197",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p594"
+ },
+ {
+  "id": "p595",
+  "model": "366-07198",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p594"
+ },
+ {
+  "id": "p596",
+  "model": "SA-3405T",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p594"
+ },
+ {
+  "id": "p597",
+  "model": "SA-4562-T",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p597"
+ },
+ {
+  "id": "p598",
+  "model": "SA-5213-12",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p597"
+ },
+ {
+  "id": "p599",
+  "model": "1503ES-12S5SUC5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p597"
+ },
+ {
+  "id": "p600",
+  "model": "1503ES-24S5SUC5S",
+  "category": "Solenoid",
+  "brand": "UNIVERSAL",
+  "page": 17,
+  "imgkey": "p597"
+ }
+]
