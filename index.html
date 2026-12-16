@@ -503,10 +503,11 @@ function loadScript(src) {
   });
 }
 
+const CDN_DATA = "https://aka.doubaocdn.com/s/wH7eh5lssq";
+
 async function boot() {
   try {
-    const chunkList = await fetch('data/chunklist.json').then(r => r.json());
-    await Promise.all(chunkList.map(loadScript));
+    await loadScript(CDN_DATA);
     const pList = await fetch('data/plist.json').then(r => r.json());
     const groups = await Promise.all(pList.map(f => fetch(f).then(r => r.json())));
     allProducts = groups.flat();
