@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p121",
+  "model": "NTA-4A-2DD",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p121"
+ },
+ {
+  "id": "p122",
+  "model": "NTA-4A-2TC",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p122"
+ },
+ {
+  "id": "p123",
+  "model": "NTA-5A-2DB",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p123"
+ },
+ {
+  "id": "p124",
+  "model": "NTA-5A-2DD",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p124"
+ },
+ {
+  "id": "p125",
+  "model": "NTA-5A-2T",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p125"
+ },
+ {
+  "id": "p126",
+  "model": "NTA-5A-2TC",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p126"
+ },
+ {
+  "id": "p127",
+  "model": "NTA-5A-27",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p127"
+ },
+ {
+  "id": "p128",
+  "model": "NTA-5E-2T",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p128"
+ },
+ {
+  "id": "p129",
+  "model": "HJ 10K3P380",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p129"
+ },
+ {
+  "id": "p130",
+  "model": "HJ10K2P110-B",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p130"
+ },
+ {
+  "id": "p131",
+  "model": "HJ5K110DH-1/LT",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p131"
+ },
+ {
+  "id": "p132",
+  "model": "HJ-5K250H-6",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p132"
+ },
+ {
+  "id": "p133",
+  "model": "GFC9-1A3G",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p133"
+ },
+ {
+  "id": "p134",
+  "model": "GFC9-1A7G",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p134"
+ },
+ {
+  "id": "p135",
+  "model": "GFC9-3A7G",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p135"
+ },
+ {
+  "id": "p136",
+  "model": "GFC9-1B3LG",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p136"
+ },
+ {
+  "id": "p137",
+  "model": "GFC9-3B5L",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p137"
+ },
+ {
+  "id": "p138",
+  "model": "8.5-15KW",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p138"
+ },
+ {
+  "id": "p139",
+  "model": "8.5-15KW",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p139"
+ },
+ {
+  "id": "p140",
+  "model": "TT91-1",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p140"
+ },
+ {
+  "id": "p141",
+  "model": "8.5-20KW",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p141"
+ },
+ {
+  "id": "p142",
+  "model": "8.5-20KW",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p142"
+ },
+ {
+  "id": "p143",
+  "model": "AVR15-3E1P",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p143"
+ },
+ {
+  "id": "p144",
+  "model": "GFC15-3E1P",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 6,
+  "imgkey": "p144"
+ },
+ {
+  "id": "p145",
+  "model": "2KW",
+  "category": "AVR",
+  "brand": "GASOLINE",
+  "page": 7,
+  "imgkey": "p145"
+ },
+ {
+  "id": "p146",
+  "model": "5KW",
+  "category": "AVR",
+  "brand": "GASOLINE",
+  "page": 7,
+  "imgkey": "p146"
+ },
+ {
+  "id": "p147",
+  "model": "7-8KW",
+  "category": "AVR",
+  "brand": "GASOLINE",
+  "page": 7,
+  "imgkey": "p147"
+ },
+ {
+  "id": "p148",
+  "model": "10KW",
+  "category": "AVR",
+  "brand": "KOHLER",
+  "page": 7,
+  "imgkey": "p148"
+ },
+ {
+  "id": "p149",
+  "model": "KTW-S",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p149"
+ },
+ {
+  "id": "p150",
+  "model": "AVR5-1W",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p150"
+ },
+ {
+  "id": "p151",
+  "model": "AVR5-1W7G",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p151"
+ },
+ {
+  "id": "p152",
+  "model": "KTW-K",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p152"
+ },
+ {
+  "id": "p153",
+  "model": "S-186F",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p153"
+ },
+ {
+  "id": "p154",
+  "model": "HI-186F",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p154"
+ },
+ {
+  "id": "p155",
+  "model": "186F",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p155"
+ },
+ {
+  "id": "p156",
+  "model": "186F",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p156"
+ },
+ {
+  "id": "p157",
+  "model": "AVR073R",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p157"
+ },
+ {
+  "id": "p158",
+  "model": "AVR073HC1",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 7,
+  "imgkey": "p158"
+ },
+ {
+  "id": "p159",
+  "model": "TR222",
+  "category": "AVR",
+  "brand": "HONDA",
+  "page": 7,
+  "imgkey": "p159"
+ },
+ {
+  "id": "p160",
+  "model": "J1207/J1512",
+  "category": "AVR",
+  "brand": "PORTABLE GENERATOR",
+  "page": 7,
+  "imgkey": "p160"
+ },
+ {
+  "id": "p161",
+  "model": "CHARGER-4A",
+  "category": "Battery Charger",
+  "brand": "INTELLIGENT",
+  "page": 7,
+  "imgkey": "p161"
+ },
+ {
+  "id": "p162",
+  "model": "CHARGER-6A",
+  "category": "Battery Charger",
+  "brand": "INTELLIGENT",
+  "page": 7,
+  "imgkey": "p162"
+ },
+ {
+  "id": "p163",
+  "model": "CHARGER-10A",
+  "category": "Battery Charger",
+  "brand": "INTELLIGENT",
+  "page": 7,
+  "imgkey": "p163"
+ },
+ {
+  "id": "p164",
+  "model": "BC-12-5/BC-24-5",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p164"
+ },
+ {
+  "id": "p165",
+  "model": "BC-3A-W/BC-4A-W",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p165"
+ },
+ {
+  "id": "p166",
+  "model": "BC-5A-P",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p166"
+ },
+ {
+  "id": "p167",
+  "model": "BC5A",
+  "category": "Battery Charger",
+  "brand": "INTELLIGENT",
+  "page": 7,
+  "imgkey": "p167"
+ },
+ {
+  "id": "p168",
+  "model": "BC-10A-M",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p168"
+ },
+ {
+  "id": "p169",
+  "model": "SMPS1210/SMPS2410",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p169"
+ },
+ {
+  "id": "p170",
+  "model": "SMPS1210/SMPS2410 DISP",
+  "category": "Battery Charger",
+  "brand": "CHARGER",
+  "page": 7,
+  "imgkey": "p170"
+ },
+ {
+  "id": "p171",
+  "model": "9130 12V/9255 24V",
+  "category": "Battery Charger",
+  "brand": "DEEP SEA",
+  "page": 7,
+  "imgkey": "p171"
+ },
+ {
+  "id": "p172",
+  "model": "BC 2405/1205",
+  "category": "Battery Charger",
+  "brand": "DEEP SEA",
+  "page": 7,
+  "imgkey": "p172"
+ },
+ {
+  "id": "p173",
+  "model": "BAC06A",
+  "category": "Battery Charger",
+  "brand": "SMARTGEN",
+  "page": 7,
+  "imgkey": "p173"
+ },
+ {
+  "id": "p174",
+  "model": "BAC1210",
+  "category": "Battery Charger",
+  "brand": "SMARTGEN",
+  "page": 7,
+  "imgkey": "p174"
+ },
+ {
+  "id": "p175",
+  "model": "BAC2410",
+  "category": "Battery Charger",
+  "brand": "SMARTGEN",
+  "page": 7,
+  "imgkey": "p175"
+ },
+ {
+  "id": "p176",
+  "model": "BACM2420A",
+  "category": "Battery Charger",
+  "brand": "SMARTGEN",
+  "page": 7,
+  "imgkey": "p176"
+ },
+ {
+  "id": "p177",
+  "model": "501K",
+  "category": "Controller",
+  "brand": "DEEP SEA",
+  "page": 8,
+  "imgkey": "p177"
+ },
+ {
+  "id": "p178",
+  "model": "710",
+  "category": "Controller",
+  "brand": "DEEP SEA",
+  "page": 8,
+  "imgkey": "p178"
+ },
+ {
+  "id": "p179",
+  "model": "520",
+  "category": "Controller",
+  "brand": "DEEP SEA",
+  "page": 8,
+  "imgkey": "p179"
+ },
+ {
+  "id": "p180",
+  "model": "720",
+  "category": "Controller",
+  "brand": "DEEP SEA",
+  "page": 8,
+  "imgkey": "p180"
+ }
+]
