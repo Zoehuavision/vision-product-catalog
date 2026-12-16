@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p361",
+  "model": "3049555",
+  "category": "Tachometer",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p361"
+ },
+ {
+  "id": "p362",
+  "model": "91L4V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p362"
+ },
+ {
+  "id": "p363",
+  "model": "MU-45V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p363"
+ },
+ {
+  "id": "p364",
+  "model": "85L1V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p364"
+ },
+ {
+  "id": "p365",
+  "model": "69L13V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p365"
+ },
+ {
+  "id": "p366",
+  "model": "99T1V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p366"
+ },
+ {
+  "id": "p367",
+  "model": "99T1A",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p367"
+ },
+ {
+  "id": "p368",
+  "model": "99T1HZ",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p368"
+ },
+ {
+  "id": "p369",
+  "model": "6L2-V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p369"
+ },
+ {
+  "id": "p370",
+  "model": "6L2-A",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p370"
+ },
+ {
+  "id": "p371",
+  "model": "6L2-HZ",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p371"
+ },
+ {
+  "id": "p372",
+  "model": "72L8-V",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p372"
+ },
+ {
+  "id": "p373",
+  "model": "72L8-A",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p373"
+ },
+ {
+  "id": "p374",
+  "model": "72L8-HZ",
+  "category": "Panel Meter",
+  "brand": "UNIVERSAL",
+  "page": 14,
+  "imgkey": "p374"
+ },
+ {
+  "id": "p375",
+  "model": "MXG/Y16-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p375"
+ },
+ {
+  "id": "p376",
+  "model": "MXG/Y25-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p376"
+ },
+ {
+  "id": "p377",
+  "model": "MXG/Y40-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p376"
+ },
+ {
+  "id": "p378",
+  "model": "MXG/Y50-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p376"
+ },
+ {
+  "id": "p379",
+  "model": "MXG/Y70-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p376"
+ },
+ {
+  "id": "p380",
+  "model": "MXG/Y100-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p376"
+ },
+ {
+  "id": "p381",
+  "model": "MXG/Y25-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p381"
+ },
+ {
+  "id": "p382",
+  "model": "MXG/Y40-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p381"
+ },
+ {
+  "id": "p383",
+  "model": "MXG/Y50-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p381"
+ },
+ {
+  "id": "p384",
+  "model": "MXG/Y70-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p381"
+ },
+ {
+  "id": "p385",
+  "model": "MXG/Y100-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p381"
+ },
+ {
+  "id": "p386",
+  "model": "MXG/Y25-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p386"
+ },
+ {
+  "id": "p387",
+  "model": "MXG/Y40-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p386"
+ },
+ {
+  "id": "p388",
+  "model": "MXG/Y50-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p386"
+ },
+ {
+  "id": "p389",
+  "model": "MXG/Y70-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p386"
+ },
+ {
+  "id": "p390",
+  "model": "MXG/Y90-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p386"
+ },
+ {
+  "id": "p391",
+  "model": "MXG/Y50-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p391"
+ },
+ {
+  "id": "p392",
+  "model": "MXG/Y70-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p391"
+ },
+ {
+  "id": "p393",
+  "model": "MXG/Y100-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p391"
+ },
+ {
+  "id": "p394",
+  "model": "MXG/Y130-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p391"
+ },
+ {
+  "id": "p395",
+  "model": "MXG/Y150-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p391"
+ },
+ {
+  "id": "p396",
+  "model": "MXG/Y50-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p396"
+ },
+ {
+  "id": "p397",
+  "model": "MXG/Y70-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p396"
+ },
+ {
+  "id": "p398",
+  "model": "MXG/Y100-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p396"
+ },
+ {
+  "id": "p399",
+  "model": "MXG/Y130-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p396"
+ },
+ {
+  "id": "p400",
+  "model": "MXG/Y150-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p396"
+ },
+ {
+  "id": "p401",
+  "model": "MXG/Y75-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p401"
+ },
+ {
+  "id": "p402",
+  "model": "MXG/Y90-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p401"
+ },
+ {
+  "id": "p403",
+  "model": "MXG/Y100-15",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p401"
+ },
+ {
+  "id": "p404",
+  "model": "MXG(L)40-16",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p404"
+ },
+ {
+  "id": "p405",
+  "model": "ZC100",
+  "category": "Rotating Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p405"
+ },
+ {
+  "id": "p406",
+  "model": "MDS20A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p406"
+ },
+ {
+  "id": "p407",
+  "model": "MDS10A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p406"
+ },
+ {
+  "id": "p408",
+  "model": "MDS30A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p406"
+ },
+ {
+  "id": "p409",
+  "model": "MDS30A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p409"
+ },
+ {
+  "id": "p410",
+  "model": "MDS50A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p409"
+ },
+ {
+  "id": "p411",
+  "model": "MDS75A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p409"
+ },
+ {
+  "id": "p412",
+  "model": "MDS60A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p412"
+ },
+ {
+  "id": "p413",
+  "model": "MDS100A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p412"
+ },
+ {
+  "id": "p414",
+  "model": "MDS150A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p412"
+ },
+ {
+  "id": "p415",
+  "model": "MDS150A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p415"
+ },
+ {
+  "id": "p416",
+  "model": "MDS200A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p415"
+ },
+ {
+  "id": "p417",
+  "model": "MDS250A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p415"
+ },
+ {
+  "id": "p418",
+  "model": "MTC20A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p418"
+ },
+ {
+  "id": "p419",
+  "model": "MTC25A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p418"
+ },
+ {
+  "id": "p420",
+  "model": "MTC55A",
+  "category": "Rectifier Module",
+  "brand": "UNIVERSAL",
+  "page": 15,
+  "imgkey": "p418"
+ }
+]
