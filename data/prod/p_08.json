@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p481",
+  "model": "VT-21",
+  "category": "Varistor",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p481"
+ },
+ {
+  "id": "p482",
+  "model": "KBPC1010",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p482"
+ },
+ {
+  "id": "p483",
+  "model": "KBPC2510",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p482"
+ },
+ {
+  "id": "p484",
+  "model": "KBPC3510",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p482"
+ },
+ {
+  "id": "p485",
+  "model": "KBPC5010",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p482"
+ },
+ {
+  "id": "p486",
+  "model": "QL10A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p486"
+ },
+ {
+  "id": "p487",
+  "model": "QL20A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p486"
+ },
+ {
+  "id": "p488",
+  "model": "QL30A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p486"
+ },
+ {
+  "id": "p489",
+  "model": "QL40A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p486"
+ },
+ {
+  "id": "p490",
+  "model": "QL50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p486"
+ },
+ {
+  "id": "p491",
+  "model": "SQL10A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p491"
+ },
+ {
+  "id": "p492",
+  "model": "SQL20A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p491"
+ },
+ {
+  "id": "p493",
+  "model": "SQL30A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p491"
+ },
+ {
+  "id": "p494",
+  "model": "SQL40A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p491"
+ },
+ {
+  "id": "p495",
+  "model": "SQL50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p491"
+ },
+ {
+  "id": "p496",
+  "model": "QLF10A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p497",
+  "model": "QLF15A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p498",
+  "model": "QLF20A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p499",
+  "model": "QLF25A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p500",
+  "model": "QLF30A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p501",
+  "model": "QLF35A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p502",
+  "model": "QLF40A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p503",
+  "model": "QLF50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p496"
+ },
+ {
+  "id": "p504",
+  "model": "SQLF10A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p505",
+  "model": "SQLF15A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p506",
+  "model": "SQLF20A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p507",
+  "model": "SQLF25A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p508",
+  "model": "SQLF30A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p509",
+  "model": "SQLF35A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p510",
+  "model": "SQLF40A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p511",
+  "model": "SQLF50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p504"
+ },
+ {
+  "id": "p512",
+  "model": "QL50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p512"
+ },
+ {
+  "id": "p513",
+  "model": "QL60A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p512"
+ },
+ {
+  "id": "p514",
+  "model": "QL80",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p512"
+ },
+ {
+  "id": "p515",
+  "model": "QL100",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p512"
+ },
+ {
+  "id": "p516",
+  "model": "SQL50A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p516"
+ },
+ {
+  "id": "p517",
+  "model": "SQL60A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p516"
+ },
+ {
+  "id": "p518",
+  "model": "SQL80A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p516"
+ },
+ {
+  "id": "p519",
+  "model": "SQL100A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p516"
+ },
+ {
+  "id": "p520",
+  "model": "QL120A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p520"
+ },
+ {
+  "id": "p521",
+  "model": "QL150A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p520"
+ },
+ {
+  "id": "p522",
+  "model": "QL180A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p520"
+ },
+ {
+  "id": "p523",
+  "model": "QL200A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p520"
+ },
+ {
+  "id": "p524",
+  "model": "SQL120A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p524"
+ },
+ {
+  "id": "p525",
+  "model": "SQL150A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p524"
+ },
+ {
+  "id": "p526",
+  "model": "SQL180A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p524"
+ },
+ {
+  "id": "p527",
+  "model": "SQL200A",
+  "category": "Bridge Rectifier",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p524"
+ },
+ {
+  "id": "p528",
+  "model": "25HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p529",
+  "model": "25HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p530",
+  "model": "40HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p531",
+  "model": "40HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p532",
+  "model": "50HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p533",
+  "model": "50HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p528"
+ },
+ {
+  "id": "p534",
+  "model": "60HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p535",
+  "model": "60HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p536",
+  "model": "70HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p537",
+  "model": "70HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p538",
+  "model": "85HF",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p539",
+  "model": "85HFR",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p534"
+ },
+ {
+  "id": "p540",
+  "model": "ZX25-12",
+  "category": "Rectifier Diode",
+  "brand": "UNIVERSAL",
+  "page": 16,
+  "imgkey": "p540"
+ }
+]
