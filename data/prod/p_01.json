@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p061",
+  "model": "DECS-100-B11",
+  "category": "AVR",
+  "brand": "BASLER",
+  "page": 4,
+  "imgkey": "p061"
+ },
+ {
+  "id": "p062",
+  "model": "DECS-100-B15",
+  "category": "AVR",
+  "brand": "BASLER",
+  "page": 4,
+  "imgkey": "p062"
+ },
+ {
+  "id": "p063",
+  "model": "DVR2000E",
+  "category": "AVR",
+  "brand": "MARATHON",
+  "page": 4,
+  "imgkey": "p063"
+ },
+ {
+  "id": "p064",
+  "model": "BE2000E",
+  "category": "AVR",
+  "brand": "BASLER",
+  "page": 4,
+  "imgkey": "p064"
+ },
+ {
+  "id": "p065",
+  "model": "BE350",
+  "category": "AVR",
+  "brand": "BASLER",
+  "page": 4,
+  "imgkey": "p065"
+ },
+ {
+  "id": "p066",
+  "model": "SE350",
+  "category": "AVR",
+  "brand": "MARATHON",
+  "page": 4,
+  "imgkey": "p066"
+ },
+ {
+  "id": "p067",
+  "model": "WT-2",
+  "category": "AVR",
+  "brand": "ENGGA",
+  "page": 4,
+  "imgkey": "p067"
+ },
+ {
+  "id": "p068",
+  "model": "WT-3",
+  "category": "AVR",
+  "brand": "ENGGA",
+  "page": 4,
+  "imgkey": "p068"
+ },
+ {
+  "id": "p069",
+  "model": "KI-DAVR-50S/50S3",
+  "category": "AVR",
+  "brand": "KIPOR",
+  "page": 4,
+  "imgkey": "p069"
+ },
+ {
+  "id": "p070",
+  "model": "KI-DAVR-95S",
+  "category": "AVR",
+  "brand": "KIPOR",
+  "page": 4,
+  "imgkey": "p070"
+ },
+ {
+  "id": "p071",
+  "model": "KI-DAVR-95S3",
+  "category": "AVR",
+  "brand": "KIPOR",
+  "page": 4,
+  "imgkey": "p071"
+ },
+ {
+  "id": "p072",
+  "model": "KI-DAVR-150S/150S3",
+  "category": "AVR",
+  "brand": "KIPOR",
+  "page": 4,
+  "imgkey": "p072"
+ },
+ {
+  "id": "p073",
+  "model": "KI-DAVR-250S",
+  "category": "AVR",
+  "brand": "KIPOR",
+  "page": 4,
+  "imgkey": "p073"
+ },
+ {
+  "id": "p074",
+  "model": "J108",
+  "category": "AVR",
+  "brand": "KUBOTA",
+  "page": 4,
+  "imgkey": "p074"
+ },
+ {
+  "id": "p075",
+  "model": "J315",
+  "category": "AVR",
+  "brand": "KUBOTA",
+  "page": 4,
+  "imgkey": "p075"
+ },
+ {
+  "id": "p076",
+  "model": "P727",
+  "category": "AVR",
+  "brand": "KUBOTA",
+  "page": 4,
+  "imgkey": "p076"
+ },
+ {
+  "id": "p077",
+  "model": "DST-61-DF",
+  "category": "AVR",
+  "brand": "TAIYO",
+  "page": 4,
+  "imgkey": "p077"
+ },
+ {
+  "id": "p078",
+  "model": "DST-51-DFK",
+  "category": "AVR",
+  "brand": "TAIYO",
+  "page": 4,
+  "imgkey": "p078"
+ },
+ {
+  "id": "p079",
+  "model": "DST-100-2FA4",
+  "category": "AVR",
+  "brand": "TAIYO",
+  "page": 4,
+  "imgkey": "p079"
+ },
+ {
+  "id": "p080",
+  "model": "DST-100-2FAK",
+  "category": "AVR",
+  "brand": "TAIYO",
+  "page": 4,
+  "imgkey": "p080"
+ },
+ {
+  "id": "p081",
+  "model": "EA04C",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p081"
+ },
+ {
+  "id": "p082",
+  "model": "EA05A",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p082"
+ },
+ {
+  "id": "p083",
+  "model": "EA15A",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p083"
+ },
+ {
+  "id": "p084",
+  "model": "EA16",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p084"
+ },
+ {
+  "id": "p085",
+  "model": "EA63-4",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p085"
+ },
+ {
+  "id": "p086",
+  "model": "EA63-7D",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p086"
+ },
+ {
+  "id": "p087",
+  "model": "EA350",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p087"
+ },
+ {
+  "id": "p088",
+  "model": "EA440",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p088"
+ },
+ {
+  "id": "p089",
+  "model": "EA63-5",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p089"
+ },
+ {
+  "id": "p090",
+  "model": "EA125-8FC",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p090"
+ },
+ {
+  "id": "p091",
+  "model": "EA-KOH",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p091"
+ },
+ {
+  "id": "p092",
+  "model": "ADVR-16",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p092"
+ },
+ {
+  "id": "p093",
+  "model": "EA06A",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p093"
+ },
+ {
+  "id": "p094",
+  "model": "EA08A",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p094"
+ },
+ {
+  "id": "p095",
+  "model": "EA460",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p095"
+ },
+ {
+  "id": "p096",
+  "model": "EA440-T",
+  "category": "AVR",
+  "brand": "KUTAI",
+  "page": 5,
+  "imgkey": "p096"
+ },
+ {
+  "id": "p097",
+  "model": "GRT7-TH4E",
+  "category": "AVR",
+  "brand": "PEGASUS",
+  "page": 5,
+  "imgkey": "p097"
+ },
+ {
+  "id": "p098",
+  "model": "ETC-01",
+  "category": "AVR",
+  "brand": "ENGGA",
+  "page": 5,
+  "imgkey": "p098"
+ },
+ {
+  "id": "p099",
+  "model": "ETC-02",
+  "category": "AVR",
+  "brand": "ENGGA",
+  "page": 5,
+  "imgkey": "p099"
+ },
+ {
+  "id": "p100",
+  "model": "ETC-03",
+  "category": "AVR",
+  "brand": "ENGGA",
+  "page": 5,
+  "imgkey": "p100"
+ },
+ {
+  "id": "p101",
+  "model": "GB-110",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p101"
+ },
+ {
+  "id": "p102",
+  "model": "GB-130",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p102"
+ },
+ {
+  "id": "p103",
+  "model": "GB-160/GB170",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p103"
+ },
+ {
+  "id": "p104",
+  "model": "GB-160/170",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p104"
+ },
+ {
+  "id": "p105",
+  "model": "STL-F-1/2/3",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p105"
+ },
+ {
+  "id": "p106",
+  "model": "BL4UB",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p106"
+ },
+ {
+  "id": "p107",
+  "model": "TAVR-20",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p107"
+ },
+ {
+  "id": "p108",
+  "model": "EP200",
+  "category": "AVR",
+  "brand": "BRUSH",
+  "page": 5,
+  "imgkey": "p108"
+ },
+ {
+  "id": "p109",
+  "model": "SHT11500-1",
+  "category": "AVR",
+  "brand": "PORTABLE GENERATOR",
+  "page": 5,
+  "imgkey": "p109"
+ },
+ {
+  "id": "p110",
+  "model": "SHT11500-3",
+  "category": "AVR",
+  "brand": "WELDING GENERATOR",
+  "page": 5,
+  "imgkey": "p110"
+ },
+ {
+  "id": "p111",
+  "model": "SHT1200",
+  "category": "AVR",
+  "brand": "PORTABLE GENERATOR",
+  "page": 5,
+  "imgkey": "p111"
+ },
+ {
+  "id": "p112",
+  "model": "SHT1200-220V",
+  "category": "AVR",
+  "brand": "PORTABLE GENERATOR",
+  "page": 5,
+  "imgkey": "p112"
+ },
+ {
+  "id": "p113",
+  "model": "AN-5-201",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p113"
+ },
+ {
+  "id": "p114",
+  "model": "AN-5-201A",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p114"
+ },
+ {
+  "id": "p115",
+  "model": "AN-5-201R",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p115"
+ },
+ {
+  "id": "p116",
+  "model": "AN-5-203",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p116"
+ },
+ {
+  "id": "p117",
+  "model": "AN-5-203R",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p117"
+ },
+ {
+  "id": "p118",
+  "model": "AN-5W-201",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p118"
+ },
+ {
+  "id": "p119",
+  "model": "AN-5W-203",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p119"
+ },
+ {
+  "id": "p120",
+  "model": "NTA-5W-203B",
+  "category": "AVR",
+  "brand": "DENYO",
+  "page": 6,
+  "imgkey": "p120"
+ }
+]
