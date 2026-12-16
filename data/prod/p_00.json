@@ -1,0 +1,482 @@
+[
+ {
+  "id": "p001",
+  "model": "GAVR-8A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p001"
+ },
+ {
+  "id": "p002",
+  "model": "GAVR-12A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p002"
+ },
+ {
+  "id": "p003",
+  "model": "GAVR-15A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p003"
+ },
+ {
+  "id": "p004",
+  "model": "GAVR-20A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p004"
+ },
+ {
+  "id": "p005",
+  "model": "GAVR-25A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p005"
+ },
+ {
+  "id": "p006",
+  "model": "GAVR-20B",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p006"
+ },
+ {
+  "id": "p007",
+  "model": "GAVR-10A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p007"
+ },
+ {
+  "id": "p008",
+  "model": "FR GAVR15C",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p008"
+ },
+ {
+  "id": "p009",
+  "model": "GAVR-15C/GB15A/GB15C",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p009"
+ },
+ {
+  "id": "p010",
+  "model": "GAVR-35A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p010"
+ },
+ {
+  "id": "p011",
+  "model": "POW50A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p011"
+ },
+ {
+  "id": "p012",
+  "model": "POW50B",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p012"
+ },
+ {
+  "id": "p013",
+  "model": "SAVRH/SAVRL-50A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p013"
+ },
+ {
+  "id": "p014",
+  "model": "SAVRH-75A/SAVRL-75A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p014"
+ },
+ {
+  "id": "p015",
+  "model": "SAVRH100A",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p015"
+ },
+ {
+  "id": "p016",
+  "model": "SAVRH-100A FAN",
+  "category": "AVR",
+  "brand": "VISION",
+  "page": 2,
+  "imgkey": "p016"
+ },
+ {
+  "id": "p017",
+  "model": "SX460",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p017"
+ },
+ {
+  "id": "p018",
+  "model": "SX460-A",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p018"
+ },
+ {
+  "id": "p019",
+  "model": "SX440",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p019"
+ },
+ {
+  "id": "p020",
+  "model": "SX440-A",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p020"
+ },
+ {
+  "id": "p021",
+  "model": "MX341",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p021"
+ },
+ {
+  "id": "p022",
+  "model": "MX341-A",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p022"
+ },
+ {
+  "id": "p023",
+  "model": "MX321",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p023"
+ },
+ {
+  "id": "p024",
+  "model": "MX321-A",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p024"
+ },
+ {
+  "id": "p025",
+  "model": "AS440",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p025"
+ },
+ {
+  "id": "p026",
+  "model": "AS480",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p026"
+ },
+ {
+  "id": "p027",
+  "model": "AS540",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p027"
+ },
+ {
+  "id": "p028",
+  "model": "SX450",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p028"
+ },
+ {
+  "id": "p029",
+  "model": "MX322",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p029"
+ },
+ {
+  "id": "p030",
+  "model": "MX342",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p030"
+ },
+ {
+  "id": "p031",
+  "model": "KRS 440",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p031"
+ },
+ {
+  "id": "p032",
+  "model": "E000-22070",
+  "category": "AVR",
+  "brand": "STAMFORD",
+  "page": 3,
+  "imgkey": "p032"
+ },
+ {
+  "id": "p033",
+  "model": "R120",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p033"
+ },
+ {
+  "id": "p034",
+  "model": "R150",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p034"
+ },
+ {
+  "id": "p035",
+  "model": "R180",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p035"
+ },
+ {
+  "id": "p036",
+  "model": "R220",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p036"
+ },
+ {
+  "id": "p037",
+  "model": "R230",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p037"
+ },
+ {
+  "id": "p038",
+  "model": "R250",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p038"
+ },
+ {
+  "id": "p039",
+  "model": "R438",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p039"
+ },
+ {
+  "id": "p040",
+  "model": "R449",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p040"
+ },
+ {
+  "id": "p041",
+  "model": "R450/R450M/450T",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p041"
+ },
+ {
+  "id": "p042",
+  "model": "R726",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p042"
+ },
+ {
+  "id": "p043",
+  "model": "R201",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p043"
+ },
+ {
+  "id": "p044",
+  "model": "R731",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p044"
+ },
+ {
+  "id": "p045",
+  "model": "D350",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p045"
+ },
+ {
+  "id": "p046",
+  "model": "D550",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p046"
+ },
+ {
+  "id": "p047",
+  "model": "EM10",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p047"
+ },
+ {
+  "id": "p048",
+  "model": "EM15",
+  "category": "AVR",
+  "brand": "LEROY SOMER",
+  "page": 3,
+  "imgkey": "p048"
+ },
+ {
+  "id": "p049",
+  "model": "SR7",
+  "category": "AVR",
+  "brand": "MECC ALTE",
+  "page": 4,
+  "imgkey": "p049"
+ },
+ {
+  "id": "p050",
+  "model": "UVR6",
+  "category": "AVR",
+  "brand": "MECC ALTE",
+  "page": 4,
+  "imgkey": "p050"
+ },
+ {
+  "id": "p051",
+  "model": "DSR",
+  "category": "AVR",
+  "brand": "MECC ALTE",
+  "page": 4,
+  "imgkey": "p051"
+ },
+ {
+  "id": "p052",
+  "model": "DER1",
+  "category": "AVR",
+  "brand": "MECC ALTE",
+  "page": 4,
+  "imgkey": "p052"
+ },
+ {
+  "id": "p053",
+  "model": "M16FA655A",
+  "category": "AVR",
+  "brand": "MARELLI",
+  "page": 4,
+  "imgkey": "p053"
+ },
+ {
+  "id": "p054",
+  "model": "M40FA640A",
+  "category": "AVR",
+  "brand": "MARELLI",
+  "page": 4,
+  "imgkey": "p054"
+ },
+ {
+  "id": "p055",
+  "model": "M25FA600A",
+  "category": "AVR",
+  "brand": "MARELLI",
+  "page": 4,
+  "imgkey": "p055"
+ },
+ {
+  "id": "p056",
+  "model": "M40FA610A",
+  "category": "AVR",
+  "brand": "MARELLI",
+  "page": 4,
+  "imgkey": "p056"
+ },
+ {
+  "id": "p057",
+  "model": "VR6",
+  "category": "AVR",
+  "brand": "CAT",
+  "page": 4,
+  "imgkey": "p057"
+ },
+ {
+  "id": "p058",
+  "model": "AVC63-12A",
+  "category": "AVR",
+  "brand": "CAT",
+  "page": 4,
+  "imgkey": "p058"
+ },
+ {
+  "id": "p059",
+  "model": "AVC63-12B",
+  "category": "AVR",
+  "brand": "CAT",
+  "page": 4,
+  "imgkey": "p059"
+ },
+ {
+  "id": "p060",
+  "model": "AVC125-A",
+  "category": "AVR",
+  "brand": "CAT",
+  "page": 4,
+  "imgkey": "p060"
+ }
+]
