@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Spare Parts · PI Remarks Library</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e7ebf2;--blue:#2859d6;--blue2:#edf2ff;--green:#13865b;--shadow:0 12px 35px rgba(27,42,76,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{background:#111c32;color:#eaf0ff;padding:25px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 12px 22px;border-bottom:1px solid #293650}.brand small{color:#93a5c5;letter-spacing:1.8px;font-size:10px;font-weight:700}.brand h1{font-size:19px;line-height:1.3;margin:8px 0 5px}.brand p{margin:0;color:#a8b5cc;font-size:12px}
+.nav-title{margin:22px 12px 8px;color:#8292ae;font-size:10px;font-weight:700;letter-spacing:1.4px}
+nav a{display:flex;align-items:center;gap:10px;color:#c5d0e4;text-decoration:none;padding:9px 12px;border-radius:9px;margin:2px 0;font-size:13px;transition:.15s}
+nav a:hover,nav a.active{background:#263b61;color:#fff}nav a .num{margin-left:auto;color:#8296b9;font-size:11px}
+.side-note{margin:25px 8px 0;padding:13px;background:#1b2a46;border:1px solid #304361;border-radius:11px;color:#aebbd0;font-size:11px}
+.main{min-width:0;padding:34px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.6px}.top h2{font-size:27px;margin:5px 0 6px;letter-spacing:-.6px}.top p{margin:0;color:var(--muted);max-width:700px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 26px}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:12px 15px 12px 40px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px;outline:none}.search input:focus{border-color:#9bb2f4;box-shadow:0 0 0 3px #e8eeff}.search span{position:absolute;left:14px;top:10px;color:#8994a8;font-size:17px}
+.btn{border:1px solid var(--line);background:#fff;color:#34415a;border-radius:10px;padding:10px 14px;font-weight:650;font-size:12px;cursor:pointer}.btn:hover{border-color:#b9c8ef;background:#f9faff}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#1e49b9}
+.intro{background:linear-gradient(110deg,#eaf0ff,#f7f9ff);border:1px solid #dfe7ff;border-radius:14px;padding:16px 19px;margin-bottom:28px;display:flex;gap:13px;align-items:flex-start}.intro .spark{font-size:20px}.intro strong{display:block;margin-bottom:3px}.intro p{margin:0;color:#63718c;font-size:12px}
+.section{scroll-margin-top:22px;margin:32px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}.section-head h3{margin:0;font-size:18px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.count{color:#8994a8;font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:11px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;min-width:0;box-shadow:0 2px 8px rgba(30,48,80,.02);transition:.15s}
+.item:hover{border-color:#c7d4f5;box-shadow:var(--shadow);transform:translateY(-1px)}
+.words{min-width:0;flex:1}.zh{font-size:12px;color:#8a94a6;margin-bottom:3px}.en{font-size:13px;font-weight:700;color:#202b40;overflow-wrap:anywhere}
+.copy{flex:none;border:1px solid #e4e9f2;background:#f8faff;color:#52617c;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer;min-width:54px}.copy:hover{background:var(--blue2);color:var(--blue);border-color:#d6e0ff}.copy.done{background:#e8f7ef;color:var(--green);border-color:#c9ead8}
+.footer{margin-top:42px;padding:17px 0;border-top:1px solid var(--line);color:#8a94a6;font-size:11px}
+.empty{display:none;background:white;border:1px dashed #cbd4e4;border-radius:12px;padding:35px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#17243c;color:white;padding:10px 16px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:17px 14px}.brand{padding-bottom:13px}.brand h1{font-size:17px}.nav-title{margin:13px 8px 6px}nav{display:flex;overflow:auto;gap:5px;padding-bottom:3px}nav a{white-space:nowrap;padding:8px 10px}nav a .num,.side-note{display:none}.main{padding:24px 16px 45px}.top h2{font-size:23px}}
+@media(max-width:520px){.top{display:block}.top .btn{margin-top:13px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><small>VISION · TRADE TOOLKIT</small><h1>PI Remarks Library</h1><p>柴油发电机组备件 · 英文备注库</p></div>
+  <div class="nav-title">分类导航 / CATEGORIES</div>
+  <nav id="nav"></nav>
+  <div class="side-note">点击任意英文短语右侧的「复制」即可使用。建议按实际型号、配置和合同条件选择备注。</div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><div class="eyebrow">PROFORMA INVOICE · REMARKS</div><h2>PI 英文备注速查与复制</h2><p>按产品、质量、包装及贸易条款分类整理。短语优先，适合直接放入 PI 的 Remarks 栏。</p></div>
+    <button class="btn" onclick="window.print()">打印 / 保存 PDF</button>
+  </div>
+  <div class="tools">
+    <div class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索中文或英文，例如：常闭、RS485、DDP、包装…"></div>
+    <button class="btn primary" id="copyAll">复制当前分类全部英文</button>
+    <button class="btn" id="clear">清除搜索</button>
+  </div>
+  <div class="intro"><div class="spark">✦</div><div><strong>使用小提示</strong><p>PI 备注建议选取 2–5 条最相关信息。CE、原装、兼容性、寿命、材质和质保等声明，请仅在有实际依据且适用于该型号时使用。</p></div></div>
+  <div id="sections"></div>
+  <div class="empty" id="empty">没有找到匹配的备注，试试其他关键词。</div>
+  <div class="footer">VISION · Generator Spare Parts | Internal English phrase reference · 请以实际产品规格、测试结果及双方确认的贸易条款为准。</div>
+</main>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+const data = [
+{ id:"general", title:"产品类型 / Product Type", desc:"原装、替代品、通用款及版本说明", items:[
+["100% 原装","100% Genuine"],["原装产品","Genuine Product"],["原厂产品","Factory Original"],["原厂供货","Direct from Manufacturer"],["高品质替代品","High-Quality Replacement"],["优质替代款","Premium Replacement"],["副厂件","Aftermarket"],["通用款","Universal Version"],["高品质通用款","Premium Universal Version"],["标准款","Standard Version"],["高级款","Premium Version"],["OEM 产品","OEM Product"],["OEM 品质","OEM Quality"],["定制款","Customized Version"],["升级款","Upgraded Version"],["改良款","Improved Version"],["全新产品","Brand New"],["无品牌 / 中性产品","Unbranded / Neutral Product"],["原装配件","Genuine Spare Part"],["替换型号","Replacement Model"]
+]},
+{ id:"quality", title:"质量 / Quality & Testing", desc:"品质等级、认证、测试及性能描述", items:[
+["A级品质","Grade A Quality"],["A级产品","Grade A"],["高品质","High Quality"],["优质品质","Premium Quality"],["卓越品质","Excellent Quality"],["工业级","Industrial Grade"],["商业级","Commercial Grade"],["标准品质","Standard Quality"],["优质原材料","Quality Raw Materials"],["精选材料","Selected Materials"],["优质电子元件","Quality Electronic Components"],["高品质PCB","High-Quality PCB"],["高稳定性","High Stability"],["高可靠性","High Reliability"],["高精度","High Precision"],["耐用设计","Durable Design"],["长寿命设计","Long-Life Design"],["严格质量控制","Strict Quality Control"],["严格出厂检验","Strict Factory Inspection"],["100%工厂测试","100% Factory Tested"],["出厂前功能测试","Factory Function Tested"],["负载测试","Load Tested"],["CE认证","CE Certified"],["符合CE要求","CE Compliant"],["性能稳定","Stable Performance"],["高效运行","High-Efficiency Operation"],["低功耗","Low Power Consumption"],["抗干扰设计","Anti-Interference Design"],["防尘","Dustproof"],["防水","Waterproof"],["防震","Shock Resistant"],["耐高温","Heat Resistant"],["符合规格要求","As per Specification"]
+]},
+{ id:"packaging", title:"包装 / Packaging", desc:"标准包装、加强包装、品牌及出口包装", items:[
+["标准包装","Standard Packaging"],["高级包装","Premium Packaging"],["高档彩盒","Premium Color Box"],["彩盒包装","Color Box Packaging"],["棕色纸盒","Brown Box"],["白色纸盒","White Box"],["中性包装","Neutral Packaging"],["原装包装","Original Packaging"],["厂家包装","Factory Packaging"],["加强包装","Reinforced Packaging"],["出口标准包装","Export-Standard Packaging"],["防震包装","Shockproof Packaging"],["防潮包装","Moisture-Proof Packaging"],["独立包装","Individual Packaging"],["每件单独包装","Individually Packed"],["定制包装","Customized Packaging"],["客户品牌包装","Customer-Branded Packaging"],["客户标签","Customer Label"],["贴牌包装","Private Label Packaging"],["纸箱包装","Carton Packaging"],["加强纸箱","Reinforced Carton"],["木箱包装","Wooden Case Packaging"],["托盘包装","Palletized Packaging"],["气泡膜保护","Bubble-Wrap Protection"],["包装按客户要求","Packaging as Requested"]
+]},
+{ id:"avr", title:"AVR / 自动电压调节器", desc:"电容、调压精度、版本及测试", items:[
+["优质电容","Quality Capacitors"],["日本电容（需确认）","Japanese Capacitors"],["优质电子元件","Quality Electronic Components"],["高品质电路板","High-Quality PCB"],["精准电压调节","Precise Voltage Regulation"],["稳定调压","Stable Voltage Regulation"],["高电压精度","High Voltage Accuracy"],["100%工厂测试","100% Factory Tested"],["标准版本","Standard Version"],["高级版本","Premium Version"],["高品质替代款","Premium Replacement"],["CE认证","CE Certified"],["12V/24V通用","12V/24V Compatible"],["50/60Hz通用","50/60Hz Compatible"],["适用于发电机组","For Generator Sets"]
+]},
+{ id:"controller", title:"控制器 / Generator Controller", desc:"软件兼容、CAN、RS485、输入输出及控制功能", items:[
+["兼容原装软件","Compatible with Original Software"],["100%兼容原装软件","100% Compatible with Original Software"],["支持原装软件","Supports Original Software"],["CAN通讯","CAN Communication"],["CAN接口","CAN Interface"],["双CAN接口","Dual CAN Interface"],["RS485通讯","RS485 Communication"],["RS485接口","RS485 Interface"],["RS232接口","RS232 Interface"],["USB接口","USB Interface"],["以太网接口","Ethernet Interface"],["支持Modbus协议","Modbus Protocol Supported"],["支持J1939协议","J1939 Protocol Supported"],["远程监控","Remote Monitoring"],["远程控制","Remote Control"],["无线通讯","Wireless Communication"],["自动启动","Auto Start"],["自动停机","Auto Stop"],["手动模式","Manual Mode"],["自动模式","Auto Mode"],["远程启动","Remote Start"],["市电监测","Mains Monitoring"],["发电机监测","Generator Monitoring"],["发动机保护","Engine Protection"],["发电机保护","Generator Protection"],["故障报警","Fault Alarm"],["故障记录","Fault Log"],["历史事件记录","Event History"],["参数可调","Adjustable Parameters"],["可编程输入","Programmable Inputs"],["可配置输出","Configurable Outputs"],["模拟量输入","Analog Inputs"],["数字量输入","Digital Inputs"],["继电器输出","Relay Outputs"],["多语言显示","Multi-Language Display"],["LCD显示屏","LCD Display"],["彩色显示屏","Color Display"],["12V/24V系统","12V/24V System"],["三相电压检测","3-Phase Voltage Sensing"],["三相电流检测","3-Phase Current Sensing"],["转速检测","RPM Sensing"],["频率检测","Frequency Sensing"],["并机功能","Synchronizing Function"],["负载分配","Load Sharing"],["标准版本","Standard Version"],["高级版本","Premium Version"]
+]},
+{ id:"sensor", title:"传感器 / Sensors & Switches", desc:"油压、水温、VDO、常开常闭及接头", items:[
+["常开","Normally Open (NO)"],["常闭","Normally Closed (NC)"],["常开/常闭","NO/NC"],["一开一闭","1NO + 1NC"],["单刀单掷常开","SPST-NO"],["单刀单掷常闭","SPST-NC"],["单刀双掷","SPDT"],["双刀双掷","DPDT"],["机械式","Mechanical Type"],["电子式","Electronic Type"],["可调式","Adjustable Type"],["固定设定值","Fixed Setting"],["压力报警","Pressure Alarm"],["温度报警","Temperature Alarm"],["优质电阻","Quality Resistor"],["高精度电阻","Precision Resistor"],["优质感应元件","Quality Sensing Element"],["高精度传感","High-Precision Sensing"],["精准读数","Accurate Readings"],["稳定信号输出","Stable Signal Output"],["快速响应","Fast Response"],["高灵敏度","High Sensitivity"],["黄铜接头","Brass Connector"],["不锈钢外壳","Stainless Steel Housing"],["VDO兼容","VDO Compatible"],["1/8 NPT螺纹","1/8 NPT Thread"],["M14×1.5螺纹","M14×1.5 Thread"],["2针接口","2-Pin Connector"],["3针接口","3-Pin Connector"],["4针接口","4-Pin Connector"],["5针接口","5-Pin Connector"]
+]},
+{ id:"ats", title:"ATS / 自动转换开关", desc:"铜触点、机械寿命、转换及显示配置", items:[
+["纯铜导电部件","Pure Copper Conductive Parts"],["纯铜触点","Pure Copper Contacts"],["高品质触点","Quality Contacts"],["8000次机械寿命","8,000 Mechanical Operating Cycles"],["8000次电气寿命","8,000 Electrical Operating Cycles"],["稳定转换性能","Stable Switching Performance"],["快速切换","Fast Switching"],["自动转换","Automatic Transfer"],["双电源转换","Dual Power Transfer"],["大容量框架","Heavy-Duty Frame"],["坚固结构","Robust Construction"],["LCD显示版本","LCD Display Version"],["标准版本","Standard Version"],["两年质保","2-Year Warranty"],["工厂功能测试","Factory Function Tested"]
+]},
+{ id:"rectifier", title:"整流模块 / Rectifiers & Diodes", desc:"整流桥、旋转整流、耐压及电流参数", items:[
+["整流模块","Rectifier Module"],["整流桥","Bridge Rectifier"],["旋转整流模块","Rotating Rectifier"],["二极管模块","Diode Module"],["整流二极管","Rectifier Diode"],["快恢复二极管","Fast-Recovery Diode"],["高功率整流","High-Power Rectification"],["高效整流","High-Efficiency Rectification"],["三相整流","3-Phase Rectification"],["单相整流","Single-Phase Rectification"],["全波整流","Full-Wave Rectification"],["高耐压","High Voltage Rating"],["大电流","High Current Rating"],["高反向耐压","High Reverse Voltage"],["低正向压降","Low Forward Voltage Drop"],["良好散热","Good Heat Dissipation"],["高导电性","High Conductivity"],["绝缘底板","Insulated Base Plate"],["铝制散热底板","Aluminum Heat-Sink Base"],["铜制端子","Copper Terminals"],["1000V / 50A","1000V / 50A"],["1600V / 100A","1600V / 100A"]
+]},
+{ id:"solenoid", title:"电磁阀 / Solenoids", desc:"燃油、停机、线圈、电压及动作方式", items:[
+["燃油电磁阀","Fuel Solenoid"],["停机电磁阀","Stop Solenoid"],["熄火电磁阀","Shutdown Solenoid"],["通电运行型","Energized-to-Run"],["通电停止型","Energized-to-Stop"],["拉式","Pull Type"],["推式","Push Type"],["拉入式","Pull-In Type"],["保持式","Hold-In Type"],["双线圈","Dual Coil"],["单线圈","Single Coil"],["纯铜线圈","Pure Copper Coil"],["优质线圈","Quality Coil"],["12V线圈","12V Coil"],["24V线圈","24V Coil"],["连续工作制","Continuous Duty"],["间歇工作制","Intermittent Duty"],["快速响应","Fast Response"],["强劲吸力","Strong Pulling Force"],["稳定吸合","Reliable Engagement"],["耐高温","High Temperature Resistance"],["优质密封件","Quality Seals"]
+]},
+{ id:"actuator", title:"执行器 / Actuators", desc:"电子调速执行器、推拉力、行程及电气参数", items:[
+["电子执行器","Electric Actuator"],["燃油执行器","Fuel Actuator"],["旋转式执行器","Rotary Actuator"],["线性执行器","Linear Actuator"],["高扭矩","High Torque"],["强劲驱动力","Strong Driving Force"],["高精度控制","High-Precision Control"],["稳定控制","Stable Control"],["快速响应","Fast Response"],["低功耗","Low Power Consumption"],["低温升","Low Temperature Rise"],["拉力","Pull Force"],["推力","Push Force"],["工作行程","Operating Stroke"],["最大行程","Maximum Stroke"],["工作电流","Operating Current"],["额定电压","Rated Voltage"],["额定电流","Rated Current"],["线圈电阻","Coil Resistance"],["响应时间","Response Time"],["安装尺寸","Mounting Dimensions"],["输出扭矩","Output Torque"],["12V执行器","12V Actuator"],["24V执行器","24V Actuator"]
+]},
+{ id:"charger", title:"充电器 / Battery Chargers", desc:"充电模式、输出及保护功能", items:[
+["智能充电","Smart Charging"],["自动充电","Automatic Charging"],["三阶段充电","3-Stage Charging"],["浮充功能","Float Charging"],["恒压充电","Constant-Voltage Charging"],["恒流充电","Constant-Current Charging"],["自动电压识别","Auto Voltage Detection"],["过压保护","Overvoltage Protection"],["过流保护","Overcurrent Protection"],["反接保护","Reverse Polarity Protection"],["短路保护","Short-Circuit Protection"],["过温保护","Overtemperature Protection"],["低纹波输出","Low-Ripple Output"],["12V充电","12V Charging"],["24V充电","24V Charging"],["10A输出","10A Output"],["20A输出","20A Output"]
+]},
+{ id:"governor", title:"调速板 / Speed Controllers", desc:"转速、频率、调节及控制性能", items:[
+["电子调速","Electronic Speed Control"],["高精度调速","High-Precision Speed Control"],["稳定调速","Stable Speed Regulation"],["转速稳定","Stable RPM"],["频率稳定","Stable Frequency"],["怠速调节","Idle Speed Adjustment"],["增益调节","Gain Adjustment"],["稳定度调节","Stability Adjustment"],["转速设定","Speed Setting"],["12V电源","12V Supply"],["24V电源","24V Supply"],["抗干扰设计","Anti-Interference Design"],["出厂测试","Factory Tested"]
+]},
+{ id:"gauges", title:"仪表 / Gauges & Meters", desc:"油压、水温、电压、电流、转速及小时表", items:[
+["油压表","Oil Pressure Gauge"],["水温表","Water Temperature Gauge"],["电压表","Voltmeter"],["电流表","Ammeter"],["转速表","Tachometer"],["频率表","Frequency Meter"],["运行小时表","Hour Meter"],["机械式仪表","Mechanical Gauge"],["电气式仪表","Electrical Gauge"],["数字式仪表","Digital Gauge"],["模拟式仪表","Analog Gauge"],["高精度显示","High-Accuracy Display"],["清晰读数","Clear Readings"],["背光显示","Backlit Display"],["VDO兼容","VDO Compatible"]
+]},
+{ id:"electrical", title:"通用电气参数 / Electrical Specs", desc:"适用于各类电气备件的参数短语", items:[
+["输入电压","Input Voltage"],["输出电压","Output Voltage"],["额定电压","Rated Voltage"],["工作电压","Operating Voltage"],["宽电压输入","Wide-Range Input"],["额定电流","Rated Current"],["最大电流","Maximum Current"],["输入电流","Input Current"],["输出电流","Output Current"],["额定功率","Rated Power"],["最大功率","Maximum Power"],["输出功率","Output Power"],["工作频率","Operating Frequency"],["额定频率","Rated Frequency"],["50Hz","50Hz"],["60Hz","60Hz"],["50/60Hz通用","50/60Hz Compatible"],["单相","Single Phase"],["三相","Three Phase"],["电压范围","Voltage Range"],["电流范围","Current Range"],["工作温度","Operating Temperature"],["储存温度","Storage Temperature"],["防护等级","IP Rating"],["绝缘等级","Insulation Class"],["接线方式","Wiring Type"],["接线端子","Terminals"],["安装尺寸","Mounting Dimensions"],["外形尺寸","Overall Dimensions"],["螺纹规格","Thread Specification"],["接口类型","Connector Type"],["接线图","Wiring Diagram"]
+]},
+{ id:"warranty", title:"质保 / Warranty", desc:"不同产品质保期限及售后表述", items:[
+["两年质保","2-Year Warranty"],["一年质保","1-Year Warranty"],["六个月质保","6-Month Warranty"],["三个月质保","3-Month Warranty"],["按质保政策执行","As per Warranty Policy"],["提供售后支持","After-Sales Support"],["质量问题更换","Replacement for Quality Issues"],["质保期自发货日起","Warranty from Shipment Date"],["质保期自收货日起","Warranty from Receipt Date"]
+]},
+{ id:"payment", title:"付款条款 / Payment Terms", desc:"定金、尾款、运费结算及付款节点", items:[
+["30%定金","30% Deposit"],["20%定金","20% Deposit"],["50%定金","50% Deposit"],["70%尾款","70% Balance"],["50%尾款","50% Balance"],["发货前付清尾款","Balance Before Shipment"],["全款发货前支付","Full Payment Before Shipment"],["定金到账后安排生产","Production upon Deposit"],["定金到账后备货","Order Preparation upon Deposit"],["尾款与最终运费一起结清","Balance and Final Freight Payable Together"],["发货前支付尾款及最终运费","Balance and Final Freight Payable Before Shipment"],["运费另计","Freight Excluded"],["运费待确认","Freight to Be Confirmed"],["运费按实际发生结算","Freight Charged at Actual Cost"],["最终运费以实际为准","Final Freight Subject to Actual Cost"],["发货前确认运费","Freight to Be Confirmed Before Shipment"],["运费预付","Freight Prepaid"],["运费到付","Freight Collect"],["含运费","Freight Included"],["不含运费","Freight Not Included"],["分批付款","Payment by Installments"],["一次性付款","Payment in Full"]
+]},
+{ id:"incoterms", title:"贸易术语 / Incoterms & Delivery", desc:"EXW、FOB、CIF、DDP、DAP及运输方式", items:[
+["工厂交货","EXW"],["货交承运人","FCA"],["船上交货","FOB"],["成本加运费","CFR"],["成本保险加运费","CIF"],["目的地交货","DAP"],["完税后交货","DDP"],["指定目的地","Named Place of Destination"],["快递运输","Express Shipping"],["空运","Air Freight"],["海运","Sea Freight"],["铁路运输","Rail Freight"],["国际快递","International Express"],["门到门运输","Door-to-Door Delivery"],["到港自提","Port Pickup"],["部分发货","Partial Shipment"],["不允许分批发货","No Partial Shipment"],["预计交期","Estimated Lead Time"],["现货","In Stock"],["按订单生产","Made to Order"]
+]},
+{ id:"customs", title:"报关 / Export & Customs", desc:"出口主体、报关及进口清关责任", items:[
+["以我司名义出口","Export under Our Company Name"],["由我司报关出口","Export Customs Declaration by Our Company"],["正式报关出口","Formal Export Customs Declaration"],["我司负责出口报关","Export Customs Clearance by Seller"],["提供出口报关资料","Export Customs Documents Provided"],["以买方公司名义出口","Export under Buyer's Company Name"],["买方负责进口清关","Import Clearance by Buyer"],["卖方负责出口清关","Export Clearance by Seller"],["不含进口关税","Import Duties Excluded"],["含进口关税","Import Duties Included"],["进口税费由买方承担","Import Duties and Taxes Payable by Buyer"]
+]},
+{ id:"other", title:"其他说明 / General Notes", desc:"价格有效期、定制、图片及订单说明", items:[
+["价格有效期30天","Price Valid for 30 Days"],["价格有效期15天","Price Valid for 15 Days"],["图片仅供参考","Image for Reference Only"],["按实际产品为准","Actual Product Prevails"],["按确认订单为准","Subject to Order Confirmation"],["按实际数量为准","Subject to Actual Quantity"],["按客户规格生产","Made to Customer's Specifications"],["定制订单","Custom Order"],["安装费用不含","Installation Excluded"],["配件不包含","Accessories Not Included"],["型号以订单为准","Model as per Confirmed Order"],["交期以确认订单为准","Lead Time Subject to Order Confirmation"]
+]}
+];
+
+const nav=document.getElementById('nav'), sections=document.getElementById('sections'), search=document.getElementById('search'), empty=document.getElementById('empty');
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+data.forEach((cat,i)=>{
+ const a=document.createElement('a');a.href='#'+cat.id;a.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><span>${esc(cat.title.split(' / ')[0])}</span><span class="num">${cat.items.length}</span>`;nav.appendChild(a);
+ const sec=document.createElement('section');sec.className='section';sec.id=cat.id;
+ sec.innerHTML=`<div class="section-head"><div><h3>${esc(cat.title)}</h3><p>${esc(cat.desc)}</p></div><span class="count">${cat.items.length} PHRASES</span></div><div class="grid">${cat.items.map(([zh,en])=>`<div class="item" data-zh="${esc(zh.toLowerCase())}" data-en="${esc(en.toLowerCase())}"><div class="words"><div class="zh">${esc(zh)}</div><div class="en">${esc(en)}</div></div><button class="copy" data-copy="${esc(en)}">复制</button></div>`).join('')}</div>`;
+ sections.appendChild(sec);
+});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),1400);}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('已复制：'+text);}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制：'+text);}}
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(b){copyText(b.dataset.copy);b.classList.add('done');b.textContent='已复制';setTimeout(()=>{b.classList.remove('done');b.textContent='复制'},1200);}});
+function filter(){const q=search.value.trim().toLowerCase();let total=0;document.querySelectorAll('.section').forEach(sec=>{let visible=0;sec.querySelectorAll('.item').forEach(item=>{const ok=!q||item.dataset.zh.includes(q)||item.dataset.en.includes(q);item.style.display=ok?'flex':'none';if(ok)visible++;});sec.style.display=visible?'block':'none';sec.querySelector('.count').textContent=visible+' PHRASES';total+=visible;});empty.style.display=total?'none':'block';}
+search.addEventListener('input',filter);
+document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});
+document.getElementById('copyAll').addEventListener('click',()=>{const visible=[...document.querySelectorAll('.section:not([style*="display: none"]) .item')].filter(x=>x.style.display!=='none').map(x=>x.querySelector('.en').textContent);if(visible.length)copyText(visible.join('; '));});
+const links=[...nav.querySelectorAll('a')];const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));}}),{rootMargin:'-15% 0px -75% 0px'});document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
