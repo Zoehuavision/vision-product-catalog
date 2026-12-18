@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VISION ELECTRIC — Stop Solenoid Catalog 2026</title>
 <meta name="description" content="VISION ELECTRIC stop solenoid and fuel cut-off solenoid catalog 2026: 286 part references across Cummins, Caterpillar, Perkins, Deutz, Komatsu, Kubota, JCB, Yanmar and more. Filter by brand, search by model or OEM number.">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -159,6 +160,7 @@ footer h3{font-size:var(--text-lg);font-weight:600;margin-bottom:6px}
 footer p{font-size:var(--text-sm);color:var(--c-text-2);line-height:1.9}
 footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
 .note{margin-top:24px;padding-top:18px;border-top:1px solid var(--c-border);font-size:var(--text-sm);color:var(--c-text-3)}
+.note .rev{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:12px;color:#8a8a8a}
 @media (max-width:760px){
   h1{font-size:var(--text-2xl)}
   .top .wrap{height:56px}
@@ -272,7 +274,8 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
     </div>
   </div>
   <div class="wrap note">
-    Specifications and part numbers are taken from the VISION stop solenoid catalog 2026. Where the printed catalog lists several OEM numbers for the same model, all of them are shown. Please confirm model and voltage with our sales team before ordering.
+    Specifications and part numbers are taken from the VISION stop solenoid catalog 2026. Where the printed catalog lists several OEM numbers for the same model, all of them are shown. Please confirm model and voltage with our sales team before ordering.<br>
+    <span class="rev">Catalog revision 2026-12-18</span>
   </div>
 </footer>
 
@@ -355,7 +358,7 @@ const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
 const qEl = document.getElementById('q');
-const esc = s => String(s).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 function cardHTML(p) {
   const fam = p.cat !== 'Engine Brand Series';
