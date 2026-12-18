@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VISION ELECTRIC — Stop Solenoid Catalog 2026</title>
-<meta name="description" content="VISION ELECTRIC stop solenoid and fuel cut-off solenoid catalog 2026: 286 part references across Cummins, Caterpillar, Perkins, Deutz, Komatsu, JCB, Kubota, Yanmar and more. Search by model or OEM number.">
+<meta name="description" content="VISION ELECTRIC stop solenoid and fuel cut-off solenoid catalog 2026: 286 part references across Cummins, Caterpillar, Perkins, Deutz, Komatsu, Kubota, JCB, Yanmar and more. Filter by brand, search by model or OEM number.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -25,7 +25,6 @@ body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;le
   background-size:var(--grid-size) var(--grid-size);
   mask-image:radial-gradient(ellipse 90% 50% at 50% 0%,#000 10%,transparent 75%);
   -webkit-mask-image:radial-gradient(ellipse 90% 50% at 50% 0%,#000 10%,transparent 75%)}
-
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
 /* header */
@@ -39,10 +38,10 @@ body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;le
 .top-right a:hover{border-color:var(--c-text)}
 
 /* hero */
-.hero{padding:56px 0 28px}
+.hero{padding:52px 0 26px}
 .eyebrow{font-size:var(--text-sm);letter-spacing:.16em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:14px}
-h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px;max-width:22ch}
-.lede{font-size:var(--text-lg);color:var(--c-text-2);max-width:66ch;margin-bottom:26px}
+h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px;max-width:24ch}
+.lede{font-size:var(--text-lg);color:var(--c-text-2);max-width:68ch;margin-bottom:24px}
 .lede b{color:var(--c-text);font-weight:600}
 
 /* search */
@@ -61,14 +60,21 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 .hint b{font-family:var(--font-mono);color:var(--c-text-2);font-weight:400}
 
 /* filters */
-.toolbar{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--c-border);padding:14px 0}
+.toolbar{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--c-border);padding:12px 0 10px}
+.flabel{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.1em;text-transform:uppercase;margin:2px 0 7px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font:inherit;font-size:var(--text-sm);white-space:nowrap;padding:8px 14px;border-radius:var(--r-full);
   border:1px solid var(--c-border);background:#fff;color:var(--c-text-2);cursor:pointer;transition:.15s}
+.chip em{font-style:normal;color:var(--c-text-3);margin-left:6px;font-family:var(--font-mono);font-size:13px}
 .chip:hover{border-color:#d5d5d5;color:var(--c-text)}
 .chip[aria-pressed="true"]{background:var(--c-text);border-color:var(--c-text);color:#fff}
+.chip[aria-pressed="true"] em{color:rgba(255,255,255,.72)}
+.chip.sm{padding:6px 12px}
+.chips.brands{margin-bottom:10px;flex-wrap:wrap;overflow:visible;row-gap:8px}
+.chips.brands .chip[aria-pressed="true"]{background:var(--c-illo);border-color:#e8d9ae;color:#3d3110}
+.chips.brands .chip[aria-pressed="true"] em{color:#8a7434}
 .row2{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .vsel{display:flex;border:1px solid var(--c-border);border-radius:var(--r-full);overflow:hidden}
 .vsel button{font:inherit;font-size:var(--text-sm);padding:7px 14px;background:#fff;border:0;cursor:pointer;color:var(--c-text-2)}
@@ -77,26 +83,25 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 .count{margin-left:auto;font-size:var(--text-sm);color:var(--c-text-3);font-family:var(--font-mono)}
 
 /* grid */
-.results{padding:28px 0 80px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.results{padding:26px 0 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .card{border:1px solid var(--c-border);border-radius:var(--r-md);background:#fff;overflow:hidden;
-  transition:border-color .15s,box-shadow .15s}
+  display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .card:hover{border-color:#dcdcdc;box-shadow:0 4px 16px rgba(0,0,0,.045)}
-.ph{aspect-ratio:36/25;background:#fff;border-bottom:1px solid var(--c-border-light);
-  display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 12px}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;aspect-ratio:36/25;background:#fff;border-bottom:1px solid var(--c-border-light);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.ph img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .ph.na{background:var(--c-surface)}
 .ph.na span{font-size:var(--text-sm);color:var(--c-text-3)}
-.cbody{padding:16px 18px 16px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
 .tag{font-size:var(--text-sm);line-height:1;padding:5px 8px;border-radius:var(--r-sm);background:var(--c-surface);
   color:var(--c-text-2);white-space:nowrap}
 .tag.f{background:var(--c-illo);color:#3d3110}
 .tag.k{background:#fff;border:1px solid var(--c-border);color:var(--c-text-3)}
-.code{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.code{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
 .code b{font-size:var(--text-xl);font-weight:700;letter-spacing:-.01em}
-.spec{margin-top:2px}
-.vblk{padding:9px 0 7px}
+.vblk{padding:8px 0 6px}
 .vblk+.vblk{border-top:1px dashed var(--c-border)}
 .vlab{display:inline-block;font-size:var(--text-sm);font-family:var(--font-mono);color:#3d3110;background:var(--c-illo);
   border-radius:4px;padding:1px 6px;margin-bottom:6px}
@@ -105,11 +110,25 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 .f span{flex:0 0 34px;color:var(--c-text-3)}
 .f b{font-weight:400;font-family:var(--font-mono);white-space:normal}
 .f b .num{display:block}
-.app{margin-top:12px;padding-top:10px;border-top:1px solid var(--c-border-light);font-size:var(--text-sm);
+.app{margin-top:auto;padding-top:10px;border-top:1px solid var(--c-border-light);font-size:var(--text-sm);
   color:var(--c-text-2);line-height:1.6}
 .app span{color:var(--c-text-3);margin-right:6px}
 .empty{padding:80px 0;text-align:center;color:var(--c-text-3)}
 .empty b{display:block;font-size:var(--text-lg);color:var(--c-text);margin-bottom:8px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb-box{width:min(660px,94vw);background:#fff;border:1px solid var(--c-border);border-radius:var(--r-lg);
+  padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+.lb-box img{width:100%;max-height:56vh;object-fit:contain;display:block}
+.lb-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--c-border-light);font-size:var(--text-sm);color:var(--c-text-2)}
+.lb-cap b{font-size:var(--text-lg);color:var(--c-text)}
+.lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:var(--r-full);
+  border:1px solid var(--c-border);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--c-text-2)}
+.lb-close:hover{color:var(--c-text);border-color:#d8d8d8}
 
 /* footer */
 footer{border-top:1px solid var(--c-border);background:var(--c-surface);padding:44px 0}
@@ -129,9 +148,10 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
   .grid{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .count{margin-left:0;width:100%}
+  .lb-cap{flex-direction:column;gap:4px}
 }
 @media print{
-  .toolbar,.top-right,.search .kbd,.bg-grid,.hint{display:none}
+  .toolbar,.top-right,.search .kbd,.bg-grid,.hint,.lb{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:8px}
   .card{break-inside:avoid}
 }
@@ -152,8 +172,8 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
 
 <section class="hero wrap">
   <div class="eyebrow">Stop Solenoid · Fuel Cut-Off Solenoid</div>
-  <h1>Find the solenoid by model or OEM number</h1>
-  <p class="lede"><b>286 part references</b> across Cummins, Caterpillar, Perkins, Deutz, Komatsu, JCB, Kubota, Yanmar and 13 more engine families — with 12V and 24V part numbers, OEM reference numbers and the machines each one fits.</p>
+  <h1>Find the solenoid by brand, model or OEM number</h1>
+  <p class="lede"><b><span id="hTotal">286</span> part references</b> across <span id="hBrands">27</span> engine and machine brands — Cummins, Caterpillar, Perkins, Deutz, Komatsu, Kubota, JCB, Yanmar and more — with 12V and 24V part numbers, OEM reference numbers and the machines each one fits.</p>
   <div class="search">
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
     <input id="q" type="search" placeholder="Search model, part or OEM number" autocomplete="off" spellcheck="false">
@@ -164,16 +184,10 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
 
 <div class="toolbar">
   <div class="wrap">
-    <div class="chips" id="cats">
-      <button class="chip" data-cat="all" aria-pressed="true">All Products</button>
-      <button class="chip" data-cat="Engine Brand Series">Engine Brand Series</button>
-      <button class="chip" data-cat="1502 & 1504 Series">1502 &amp; 1504 Series</button>
-      <button class="chip" data-cat="2370 Series">2370 Series</button>
-      <button class="chip" data-cat="Integrated Solenoid">Integrated Solenoid</button>
-      <button class="chip" data-cat="Hydraulic Cartridge Valve &amp; Others">Hydraulic / Others</button>
-      <button class="chip" data-cat="Suction Control Valve">Suction Control Valve</button>
-      <button class="chip" data-cat="Air Fuel Cut Off Solenoid">Air Cut-Off Solenoid</button>
-    </div>
+    <div class="flabel">Brand</div>
+    <div class="chips brands" id="brands"></div>
+    <div class="flabel">Series</div>
+    <div class="chips" id="cats"></div>
     <div class="row2">
       <div class="vsel" id="volt">
         <button data-v="all" aria-pressed="true">All voltages</button>
@@ -187,7 +201,7 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
 
 <main class="results wrap">
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden><b>No match</b>Try a shorter number, or clear the filters.</div>
+  <div class="empty" id="empty" hidden><b>No match</b>Try a shorter number, another brand, or clear the filters.</div>
 </main>
 
 <footer>
@@ -196,7 +210,7 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
       <div class="k">Contact</div>
       <h3>Fuan Vision Machinery &amp; Electric Co., Ltd.</h3>
       <p>No.86 Xinhua South Road, Fuan, Ningde, Fujian, China<br>
-      Email: Sophie@visionchn.com &nbsp;·&nbsp; Tel: 86-593-6012008 &nbsp;·&nbsp; Mobile: 86-15160109425<br>
+      Email: sales1@visionchn.com &nbsp;·&nbsp; Tel: 86-593-6012008 &nbsp;·&nbsp; Mobile: 86-15160109425<br>
       Web: www.visionchn.com</p>
     </div>
     <div>
@@ -209,17 +223,27 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
   </div>
 </footer>
 
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbclose" type="button" aria-label="Close">×</button>
+  <div class="lb-box">
+    <img id="lbimg" src="" alt="">
+    <div class="lb-cap"><b id="lbcode"></b><span id="lbmeta"></span></div>
+  </div>
+</div>
+
 <script src="series.js"></script>
-<script src="img.js"></script>
+<script src="meta.js"></script>
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
 <script src="data-3.js"></script>
 <script>
 const SERIES = window.SERIES, CATS = window.CATS;
-const IMGCODE = window.IMGCODE || [];
+const IMGCODE = window.IMGCODE || [], BRANDS = window.BRANDS || [], PBRAND = window.PBRAND || [];
+
 const DATA = (window.RAW || []).map(function (r, i) {
-  return { c: r[0], cat: CATS[r[1]], s: r[2].map(function (j) { return SERIES[j]; }),
+  return { i: i, c: r[0], cat: CATS[r[1]], s: r[2].map(function (j) { return SERIES[j]; }),
            p12: r[3], p24: r[4], r12: r[5], r24: r[6], app: r[7], note: r[8],
+           brands: PBRAND[i] || [],
            img: IMGCODE[i] ? 'https://aka.doubaocdn.com/s/' + IMGCODE[i] : '' };
 });
 
@@ -273,19 +297,18 @@ function score(p, q, qt) {
   return best;
 }
 
-const state = { cat: 'all', volt: 'all', q: '' };
+const state = { brand: 'all', cat: 'all', volt: 'all', q: '' };
 const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
 const qEl = document.getElementById('q');
-
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function cardHTML(p) {
   const fam = p.cat !== 'Engine Brand Series';
   const tags = p.s.map(s => '<span class="tag ' + (fam && s === p.cat ? 'f' : '') + '">' + esc(s) + '</span>').join('');
   const note = p.note ? '<span class="tag k">' + esc(p.note) + '</span>' : '';
-  const nums = arr => arr.map(function (x) { return '<span class="num">' + esc(x) + '</span>'; }).join('');
+  const nums = arr => arr.map(x => '<span class="num">' + esc(x) + '</span>').join('');
   const col = function (v, parts, refs) {
     let rows = '';
     if (parts.length) rows += '<div class="f"><span>Part</span><b>' + nums(parts) + '</b></div>';
@@ -294,9 +317,9 @@ function cardHTML(p) {
     return '<div class="vblk"><span class="vlab ' + (parts.length || refs.length ? '' : 'off') + '">' + v + 'V</span>' + rows + '</div>';
   };
   const pic = p.img
-    ? '<div class="ph"><img src="' + p.img + '" alt="' + esc(p.c) + ' stop solenoid" loading="lazy" decoding="async" width="360" height="250"></div>'
-    : '<div class="ph na"><span>Photo not available</span></div>';
-  return '<article class="card">' + pic + '<div class="cbody">' +
+    ? '<div class="ph"><img src="' + p.img + '" alt="VISION ' + esc(p.c) + ' stop solenoid" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="360" height="250" data-i="' + p.i + '"></div>'
+    : '<div class="ph na"><span>Photo on request</span></div>';
+  return '<article class="card" data-i="' + p.i + '">' + pic + '<div class="cbody">' +
     '<div class="tags">' + tags + note + '</div>' +
     '<div class="code"><b>' + esc(p.c) + '</b></div>' +
     '<div class="spec">' + col('12', p.p12, p.r12) + col('24', p.p24, p.r24) + '</div>' +
@@ -304,10 +327,17 @@ function cardHTML(p) {
     '</div></article>';
 }
 
+const brandName = i => BRANDS[i] ? BRANDS[i][0] : '';
+
 function render() {
   const q = state.q.trim().toLowerCase();
   const qt = q.split(/\s+/).filter(Boolean);
-  let list = DATA.filter(p => state.cat === 'all' || p.cat === state.cat);
+  let list = DATA;
+  if (state.brand !== 'all') {
+    const bi = BRANDS.findIndex(b => b[0] === state.brand);
+    list = list.filter(p => p.brands.indexOf(bi) > -1);
+  }
+  if (state.cat !== 'all') list = list.filter(p => p.cat === state.cat);
   if (state.volt === '12') list = list.filter(p => p._v12);
   if (state.volt === '24') list = list.filter(p => p._v24);
   if (qt.length) {
@@ -319,16 +349,39 @@ function render() {
   grid.innerHTML = list.map(cardHTML).join('');
 }
 
-document.getElementById('cats').addEventListener('click', function (e) {
-  const b = e.target.closest('button.chip'); if (!b) return;
-  state.cat = b.dataset.cat;
-  Array.prototype.forEach.call(e.currentTarget.children, c => c.setAttribute('aria-pressed', String(c === b)));
-  render();
-});
+/* chips */
+const CATCHIP = window.CATCHIP || [['all', 'All series']];
+function buildChips() {
+  const brandBox = document.getElementById('brands');
+  brandBox.innerHTML = '<button class="chip" data-brand="all" aria-pressed="true">All brands<em>' +
+    DATA.length + '</em></button>' + BRANDS.map(function (b, i) {
+      return '<button class="chip" data-brand="' + esc(b[0]) + '"><em>' + b[1] + '</em></button>';
+    }).join('');
+  const catBox = document.getElementById('cats');
+  catBox.innerHTML = CATCHIP.map(function (c) {
+    return '<button class="chip sm" data-cat="' + c[0] + '"' + (c[0] === 'all' ? ' aria-pressed="true"' : '') + '>' + c[1] + '</button>';
+  }).join('');
+  document.getElementById('hTotal').textContent = DATA.length;
+  document.getElementById('hBrands').textContent = BRANDS.length;
+}
+buildChips();
+
+function wireChips(id, attr, key) {
+  const box = document.getElementById(id);
+  box.addEventListener('click', function (e) {
+    const b = e.target.closest('button.chip'); if (!b) return;
+    state[key] = b.dataset[attr];
+    [].forEach.call(box.children, c => c.setAttribute('aria-pressed', String(c === b)));
+    render();
+  });
+}
+wireChips('brands', 'brand', 'brand');
+wireChips('cats', 'cat', 'cat');
+
 document.getElementById('volt').addEventListener('click', function (e) {
   const b = e.target.closest('button'); if (!b) return;
   state.volt = b.dataset.v;
-  Array.prototype.forEach.call(e.currentTarget.children, c => c.setAttribute('aria-pressed', String(c === b)));
+  [].forEach.call(e.currentTarget.children, c => c.setAttribute('aria-pressed', String(c === b)));
   render();
 });
 let tid;
@@ -339,9 +392,27 @@ qEl.addEventListener('input', function () {
 document.getElementById('clear').addEventListener('click', function () {
   qEl.value = ''; state.q = ''; qEl.focus(); render();
 });
+
+/* lightbox */
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+const lbcode = document.getElementById('lbcode'), lbmeta = document.getElementById('lbmeta');
+function closeLb() { lb.classList.remove('on'); lbimg.src = ''; }
+grid.addEventListener('click', function (e) {
+  const img = e.target.closest('.ph img'); if (!img) return;
+  const p = DATA[+img.dataset.i]; if (!p) return;
+  lbimg.src = img.src; lbimg.alt = img.alt;
+  lbcode.textContent = p.c;
+  lbmeta.textContent = [p.brands.map(brandName).filter(Boolean).join(' · '), p.s.join(' · ')].filter(Boolean).join(' — ');
+  lb.classList.add('on');
+});
+document.getElementById('lbclose').addEventListener('click', closeLb);
+lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
 document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    if (lb.classList.contains('on')) { closeLb(); return; }
+    if (document.activeElement === qEl) { qEl.value = ''; state.q = ''; render(); }
+  }
   if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
-  if (e.key === 'Escape' && document.activeElement === qEl) { qEl.value = ''; state.q = ''; render(); }
 });
 render();
 </script>
