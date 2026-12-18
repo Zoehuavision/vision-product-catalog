@@ -58,52 +58,45 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 .hint{margin-top:12px;font-size:var(--text-sm);color:var(--c-text-3)}
 .hint b{font-family:var(--font-mono);color:var(--c-text-2);font-weight:400}
 
-/* filters */
-.toolbar{position:sticky;top:64px;z-index:20;background:#fff;
-  border-bottom:1px solid var(--c-border);padding:8px 0 10px;transition:box-shadow .2s}
-.toolbar.stuck{box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
-.bhead{display:flex;align-items:baseline;gap:7px;margin-bottom:5px}
-.flabel{font-size:11px;font-weight:600;color:#666;letter-spacing:.18em;text-transform:uppercase}
-.fnum{font-size:11px;color:#8a8a8a;font-family:var(--font-mono);letter-spacing:.02em}
-.more{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:600;
-  letter-spacing:.02em;color:#111;background:none;border:0;padding:2px 0;cursor:pointer}
-.more::after{content:"";width:5px;height:5px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
-  transform:rotate(45deg) translateY(-1px);transition:transform .2s}
-.more:hover{text-decoration:underline;text-underline-offset:3px}
-.more[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
+/* layout shell */
+.shell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:30px;align-items:start}
 
+/* brand sidebar */
+.side{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;padding:14px 0 28px;scrollbar-width:thin}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:#e4e4e4;border-radius:3px}
+.side-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 8px;margin-bottom:7px}
+.flabel{font-size:11px;font-weight:600;color:#666;letter-spacing:.18em;text-transform:uppercase}
+.fnum{font-size:11px;color:#8a8a8a;font-family:var(--font-mono)}
+.brandlist{display:flex;flex-direction:column;gap:1px}
+.brow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:600;
+  color:#111;background:none;border:0;border-radius:7px;padding:3px 8px;cursor:pointer;transition:background .13s,color .13s}
+.brow i{width:20px;height:20px;flex:0 0 20px;border-radius:5px;background:#f6e9c9;color:#4a3c14;
+  font:700 11px/1 var(--font-mono);font-style:normal;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.brow em{margin-left:auto;font-style:normal;font-size:11.5px;color:#565656;font-family:var(--font-mono);font-weight:500}
+.brow:hover{background:#f5f5f6}
+.brow:focus-visible{outline:2px solid #e8d9ae;outline-offset:1px}
+.brow[aria-pressed="true"]{background:#111;color:#fff}
+.brow[aria-pressed="true"] i{background:#f6e9c9;color:#3d3110}
+.brow[aria-pressed="true"] em{color:rgba(255,255,255,.66)}
+.brow.allb i{background:#111;color:#f6e9c9;font-size:9.5px}
+.brow.allb[aria-pressed="true"] i{background:#f6e9c9;color:#3d3110}
+.side-close,.side-scrim,.btrigger{display:none}
+
+/* toolbar */
+.toolbar{position:sticky;top:64px;z-index:20;background:#fff;padding:10px 0 9px;
+  border-bottom:1px solid var(--c-border-light);transition:box-shadow .2s}
+.toolbar.stuck{box-shadow:0 12px 22px -18px rgba(0,0,0,.5)}
+.frow{display:flex;align-items:center;gap:10px}
+.frow .flabel{flex:0 0 auto}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;padding:6px 12px;border-radius:8px;
   border:1px solid var(--c-border);background:#fff;color:#232323;cursor:pointer;transition:.15s}
 .chip:hover{border-color:#8f8f8f;color:#000}
 .chip[aria-pressed="true"]{background:#111;border-color:#111;color:#fff}
-
-/* brand tags */
-.chips.brands{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:1px 0 3px;
-  mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent 100%);
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent 100%)}
-.chips.brands.open{flex-wrap:wrap;overflow:visible;row-gap:6px;mask-image:none;-webkit-mask-image:none}
-.chips.brands .chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:8px;
-  border:1px solid #d8d8d8;background:#fff;color:#111;font-weight:600;font-size:13.5px;letter-spacing:0;
-  transition:border-color .15s,box-shadow .15s,background .15s}
-.chips.brands .chip i{width:21px;height:21px;border-radius:5px;background:#f6e9c9;color:#4a3c14;
-  font:700 11.5px/1 var(--font-mono);font-style:normal;display:flex;align-items:center;justify-content:center;
-  letter-spacing:0;transition:background .15s,color .15s}
-.chips.brands .chip em{padding-left:7px;border-left:1px solid #e2e2e2;margin-left:0;font-size:11.5px;
-  color:#565656;line-height:1;font-family:var(--font-mono);font-weight:500}
-.chips.brands .chip:hover{border-color:#8f8f8f;background:#fcfcfc}
-.chips.brands .chip:focus-visible{outline:2px solid #e8d9ae;outline-offset:2px}
-.chips.brands .chip[aria-pressed="true"]{background:#111;border-color:#111;color:#fff;box-shadow:inset 0 0 0 2px #ecdcb0}
-.chips.brands .chip[aria-pressed="true"] i{background:#f6e9c9;color:#3d3110}
-.chips.brands .chip[aria-pressed="true"] em{border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.7)}
-.chips.brands .chip.allbr i{background:#111;color:#f6e9c9;font-size:10px}
-.chips.brands .chip.allbr[aria-pressed="true"] i{background:#f6e9c9;color:#3d3110}
-
-.frow{display:flex;align-items:center;gap:10px;margin-top:7px;padding-top:8px;border-top:1px solid var(--c-border-light)}
-.frow .flabel{flex:0 0 auto;padding-right:2px}
 #cats{flex:1 1 auto;min-width:0;padding-right:10px;
-  mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+  mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .vsel{flex:0 0 auto;display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden}
 .vsel button{font:inherit;font-size:12.5px;font-weight:500;padding:6px 11px;background:#fff;border:0;cursor:pointer;color:#232323}
 .vsel button+button{border-left:1px solid var(--c-border)}
@@ -113,7 +106,7 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 
 /* grid */
 .results{padding:26px 0 80px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:16px}
 .card{border:1px solid var(--c-border);border-radius:var(--r-md);background:#fff;overflow:hidden;
   display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .card:hover{border-color:#dcdcdc;box-shadow:0 4px 16px rgba(0,0,0,.045)}
@@ -176,13 +169,35 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
   .search .kbd{display:none}
   .grid{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
-  .frow{flex-wrap:wrap;row-gap:8px}
-  #cats{flex:1 1 100%;order:2;mask-image:none;-webkit-mask-image:none}
-  .count{margin-left:auto;width:auto}
+  .toolbar{top:56px;padding:9px 0 8px}
   .lb-cap{flex-direction:column;gap:4px}
 }
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:fixed;left:0;top:0;bottom:0;width:278px;max-height:none;background:#fff;z-index:70;
+    padding:16px 12px 30px;transform:translateX(-104%);transition:transform .24s ease;
+    box-shadow:0 0 50px rgba(0,0,0,.22)}
+  .side.open{transform:none}
+  .side-head{padding-right:38px}
+  .side-close{display:flex;position:absolute;top:12px;right:10px;width:32px;height:32px;align-items:center;
+    justify-content:center;border:1px solid var(--c-border);border-radius:8px;background:#fff;font-size:16px;
+    line-height:1;cursor:pointer;color:#333}
+  .side-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.34);z-index:65}
+  .side-scrim.on{display:block}
+  .btrigger{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;
+    color:#111;background:#fff;border:1px solid var(--c-border);border-radius:8px;padding:6px 10px;cursor:pointer}
+  .btrigger .sep{color:#bbb;font-weight:400}
+  .btrigger #bcur{font-weight:500;color:#555}
+  .frow .flabel{display:none}
+  .frow{flex-wrap:wrap;row-gap:7px}
+  .btrigger{order:1}
+  .vsel{order:2;margin-left:auto}
+  #cats{order:3;flex:1 1 100%;padding-right:0;mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .count{order:4;margin-left:auto;width:100%;text-align:right;font-size:11.5px;color:#666}
+}
 @media print{
-  .toolbar,.top-right,.search .kbd,.bg-grid,.hint,.lb{display:none}
+  .toolbar,.top-right,.side,.btrigger,.search .kbd,.bg-grid,.hint,.lb{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:8px}
   .card{break-inside:avoid}
 }
@@ -213,30 +228,35 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
   <p class="hint">Fuzzy matching is on — partial numbers work. Try <b>1751</b>, <b>3864274</b>, <b>Perkins</b>, <b>PC200</b>.</p>
 </section>
 
-<div class="toolbar">
-  <div class="wrap">
-    <div class="bhead">
-      <span class="flabel">Brand</span><span class="fnum" id="bnum">27</span>
-      <button class="more" id="bmore" type="button" aria-expanded="false">Show all</button>
-    </div>
-    <div class="chips brands" id="brands"></div>
-    <div class="frow">
-      <span class="flabel">Series</span>
-      <div class="chips" id="cats"></div>
-      <div class="vsel" id="volt">
-        <button data-v="all" aria-pressed="true">All</button>
-        <button data-v="12">12V</button>
-        <button data-v="24">24V</button>
+<div class="shell wrap">
+  <aside class="side" id="side">
+    <button class="side-close" id="sclose" type="button" aria-label="Close">&times;</button>
+    <div class="side-head"><span class="flabel">Brand</span><span class="fnum" id="bnum">27</span></div>
+    <div class="brandlist" id="brands"></div>
+  </aside>
+  <div class="side-scrim" id="scrim"></div>
+
+  <div class="main">
+    <div class="toolbar">
+      <div class="frow">
+        <button class="btrigger" id="btrigger" type="button">Brands<span class="sep">&middot;</span><span id="bcur">All</span></button>
+        <span class="flabel">Series</span>
+        <div class="chips" id="cats"></div>
+        <div class="vsel" id="volt">
+          <button data-v="all" aria-pressed="true">All</button>
+          <button data-v="12">12V</button>
+          <button data-v="24">24V</button>
+        </div>
+        <span class="count" id="count"></span>
       </div>
-      <span class="count" id="count"></span>
     </div>
+
+    <main class="results">
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden><b>No match</b>Try a shorter number, another brand, or clear the filters.</div>
+    </main>
   </div>
 </div>
-
-<main class="results wrap">
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden><b>No match</b>Try a shorter number, another brand, or clear the filters.</div>
-</main>
 
 <footer>
   <div class="wrap fgrid">
@@ -388,9 +408,9 @@ const CATCHIP = window.CATCHIP || [['all', 'All series']];
 function buildChips() {
   const brandBox = document.getElementById('brands');
   const mono = n => n.split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  brandBox.innerHTML = '<button class="chip allbr" data-brand="all" aria-pressed="true"><i>ALL</i>All brands<em>' +
+  brandBox.innerHTML = '<button class="brow allb" data-brand="all" aria-pressed="true"><i>ALL</i>All brands<em>' +
     DATA.length + '</em></button>' + BRANDS.map(function (b, i) {
-      return '<button class="chip" data-brand="' + esc(b[0]) + '"><i>' + mono(b[0]) + '</i>' +
+      return '<button class="brow" data-brand="' + esc(b[0]) + '"><i>' + mono(b[0]) + '</i>' +
         esc(b[0]) + '<em>' + b[1] + '</em></button>';
     }).join('');
   const catBox = document.getElementById('cats');
@@ -401,20 +421,18 @@ function buildChips() {
   document.getElementById('hBrands').textContent = BRANDS.length;
   document.getElementById('bnum').textContent = BRANDS.length;
 }
-const bmoreBtn = document.getElementById('bmore');
-bmoreBtn.addEventListener('click', function () {
-  const on = document.getElementById('brands').classList.toggle('open');
-  bmoreBtn.setAttribute('aria-expanded', String(on));
-  bmoreBtn.textContent = on ? 'Show less' : 'Show all';
-});
 buildChips();
 
 function wireChips(id, attr, key) {
   const box = document.getElementById(id);
   box.addEventListener('click', function (e) {
-    const b = e.target.closest('button.chip'); if (!b) return;
+    const b = e.target.closest('button[data-' + attr + ']'); if (!b) return;
     state[key] = b.dataset[attr];
     [].forEach.call(box.children, c => c.setAttribute('aria-pressed', String(c === b)));
+    if (key === 'brand') {
+      document.getElementById('bcur').textContent = state.brand === 'all' ? 'All' : state.brand;
+      if (window.innerWidth <= 980) setDrawer(false);
+    }
     render();
   });
 }
@@ -458,6 +476,14 @@ document.addEventListener('keydown', function (e) {
   if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
 });
 render();
+
+/* brand drawer (mobile) */
+const sideEl = document.getElementById('side'), scrim = document.getElementById('scrim');
+function setDrawer(open) { sideEl.classList.toggle('open', open); scrim.classList.toggle('on', open); }
+document.getElementById('btrigger').addEventListener('click', () => setDrawer(true));
+document.getElementById('sclose').addEventListener('click', () => setDrawer(false));
+scrim.addEventListener('click', () => setDrawer(false));
+window.matchMedia('(min-width:981px)').addEventListener('change', e => { if (e.matches) setDrawer(false); });
 
 /* sticky bar shadow */
 const bar = document.querySelector('.toolbar');
