@@ -72,9 +72,27 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 .chip[aria-pressed="true"]{background:var(--c-text);border-color:var(--c-text);color:#fff}
 .chip[aria-pressed="true"] em{color:rgba(255,255,255,.72)}
 .chip.sm{padding:6px 12px}
-.chips.brands{margin-bottom:10px;flex-wrap:wrap;overflow:visible;row-gap:8px}
-.chips.brands .chip[aria-pressed="true"]{background:var(--c-illo);border-color:#e8d9ae;color:#3d3110}
-.chips.brands .chip[aria-pressed="true"] em{color:#8a7434}
+/* brand tags */
+.chips.brands{margin-bottom:12px;flex-wrap:wrap;overflow:visible;gap:7px}
+.chips.brands .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:10px;
+  border:1px solid #e6e6e6;background:#fff;color:#2a2a2a;font-weight:500;letter-spacing:.005em;
+  box-shadow:0 1px 0 rgba(0,0,0,.025);transition:border-color .15s,box-shadow .15s,transform .15s,background .15s}
+.chips.brands .chip i{width:23px;height:23px;border-radius:6px;background:var(--c-illo);color:#6b571f;
+  font:600 12px/1 var(--font-mono);font-style:normal;display:flex;align-items:center;justify-content:center;
+  letter-spacing:0;transition:background .15s,color .15s}
+.chips.brands .chip em{padding-left:8px;border-left:1px solid #ededed;margin-left:0;font-size:12.5px;
+  color:#9d9d9d;line-height:1;transition:border-color .15s,color .15s}
+.chips.brands .chip:hover{border-color:#cfcfcf;color:#111;transform:translateY(-1px);
+  box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.chips.brands .chip:active{transform:translateY(0)}
+.chips.brands .chip:focus-visible{outline:2px solid var(--c-illo);outline-offset:2px}
+.chips.brands .chip[aria-pressed="true"]{background:#161616;border-color:#161616;color:#fff;
+  box-shadow:0 0 0 3px var(--c-illo),0 2px 8px rgba(0,0,0,.12)}
+.chips.brands .chip[aria-pressed="true"] i{background:var(--c-illo);color:#3d3110}
+.chips.brands .chip[aria-pressed="true"] em{border-color:rgba(255,255,255,.24);color:rgba(255,255,255,.62)}
+.chips.brands .chip.allbr{padding-left:12px;font-weight:600}
+.chips.brands .chip.allbr i{background:#161616;color:var(--c-illo);font-size:11px}
+.chips.brands .chip.allbr[aria-pressed="true"] i{background:var(--c-illo);color:#3d3110}
 .row2{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .vsel{display:flex;border:1px solid var(--c-border);border-radius:var(--r-full);overflow:hidden}
 .vsel button{font:inherit;font-size:var(--text-sm);padding:7px 14px;background:#fff;border:0;cursor:pointer;color:var(--c-text-2)}
@@ -353,9 +371,11 @@ function render() {
 const CATCHIP = window.CATCHIP || [['all', 'All series']];
 function buildChips() {
   const brandBox = document.getElementById('brands');
-  brandBox.innerHTML = '<button class="chip" data-brand="all" aria-pressed="true">All brands<em>' +
+  const mono = n => n.split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  brandBox.innerHTML = '<button class="chip allbr" data-brand="all" aria-pressed="true"><i>ALL</i>All brands<em>' +
     DATA.length + '</em></button>' + BRANDS.map(function (b, i) {
-      return '<button class="chip" data-brand="' + esc(b[0]) + '"><span>' + esc(b[0]) + '</span><em>' + b[1] + '</em></button>';
+      return '<button class="chip" data-brand="' + esc(b[0]) + '"><i>' + mono(b[0]) + '</i>' +
+        esc(b[0]) + '<em>' + b[1] + '</em></button>';
     }).join('');
   const catBox = document.getElementById('cats');
   catBox.innerHTML = CATCHIP.map(function (c) {
