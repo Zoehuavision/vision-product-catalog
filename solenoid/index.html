@@ -355,7 +355,7 @@ function buildChips() {
   const brandBox = document.getElementById('brands');
   brandBox.innerHTML = '<button class="chip" data-brand="all" aria-pressed="true">All brands<em>' +
     DATA.length + '</em></button>' + BRANDS.map(function (b, i) {
-      return '<button class="chip" data-brand="' + esc(b[0]) + '"><em>' + b[1] + '</em></button>';
+      return '<button class="chip" data-brand="' + esc(b[0]) + '"><span>' + esc(b[0]) + '</span><em>' + b[1] + '</em></button>';
     }).join('');
   const catBox = document.getElementById('cats');
   catBox.innerHTML = CATCHIP.map(function (c) {
