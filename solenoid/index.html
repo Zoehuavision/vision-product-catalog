@@ -79,9 +79,15 @@ h1{font-size:var(--text-3xl);font-weight:700;line-height:1.2;letter-spacing:-.02
 /* grid */
 .results{padding:28px 0 80px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{border:1px solid var(--c-border);border-radius:var(--r-md);background:#fff;padding:18px 18px 16px;
+.card{border:1px solid var(--c-border);border-radius:var(--r-md);background:#fff;overflow:hidden;
   transition:border-color .15s,box-shadow .15s}
 .card:hover{border-color:#dcdcdc;box-shadow:0 4px 16px rgba(0,0,0,.045)}
+.ph{aspect-ratio:36/25;background:#fff;border-bottom:1px solid var(--c-border-light);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 12px}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.na{background:var(--c-surface)}
+.ph.na span{font-size:var(--text-sm);color:var(--c-text-3)}
+.cbody{padding:16px 18px 16px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .tag{font-size:var(--text-sm);line-height:1;padding:5px 8px;border-radius:var(--r-sm);background:var(--c-surface);
   color:var(--c-text-2);white-space:nowrap}
@@ -204,14 +210,17 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
 </footer>
 
 <script src="series.js"></script>
+<script src="img.js"></script>
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
 <script src="data-3.js"></script>
 <script>
 const SERIES = window.SERIES, CATS = window.CATS;
-const DATA = (window.RAW || []).map(function (r) {
-  return { c: r[0], cat: CATS[r[1]], s: r[2].map(function (i) { return SERIES[i]; }),
-           p12: r[3], p24: r[4], r12: r[5], r24: r[6], app: r[7], note: r[8] };
+const IMGCODE = window.IMGCODE || [];
+const DATA = (window.RAW || []).map(function (r, i) {
+  return { c: r[0], cat: CATS[r[1]], s: r[2].map(function (j) { return SERIES[j]; }),
+           p12: r[3], p24: r[4], r12: r[5], r24: r[6], app: r[7], note: r[8],
+           img: IMGCODE[i] ? 'https://aka.doubaocdn.com/s/' + IMGCODE[i] : '' };
 });
 
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -284,12 +293,15 @@ function cardHTML(p) {
     if (!rows) rows = '<div class="f"><span></span><b style="color:#8a8a8a">Not listed</b></div>';
     return '<div class="vblk"><span class="vlab ' + (parts.length || refs.length ? '' : 'off') + '">' + v + 'V</span>' + rows + '</div>';
   };
-  return '<article class="card">' +
+  const pic = p.img
+    ? '<div class="ph"><img src="' + p.img + '" alt="' + esc(p.c) + ' stop solenoid" loading="lazy" decoding="async" width="360" height="250"></div>'
+    : '<div class="ph na"><span>Photo not available</span></div>';
+  return '<article class="card">' + pic + '<div class="cbody">' +
     '<div class="tags">' + tags + note + '</div>' +
     '<div class="code"><b>' + esc(p.c) + '</b></div>' +
     '<div class="spec">' + col('12', p.p12, p.r12) + col('24', p.p24, p.r24) + '</div>' +
     (p.app ? '<div class="app"><span>Fits</span>' + esc(p.app) + '</div>' : '') +
-    '</article>';
+    '</div></article>';
 }
 
 function render() {
