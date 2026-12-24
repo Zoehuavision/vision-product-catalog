@@ -380,7 +380,8 @@ let visibleCount = PAGE_SIZE;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imgSrc = p => (window.IMGDATA && window.IMGDATA[p.imgkey]) ? window.IMGDATA[p.imgkey] : '';
+const PHOTO_PENDING = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><rect width="320" height="320" fill="#f6f7f9"/><text x="160" y="166" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#a3adba" text-anchor="middle">image pending</text></svg>');
+const imgSrc = p => (window.IMGDATA && window.IMGDATA[p.imgkey]) ? window.IMGDATA[p.imgkey] : PHOTO_PENDING;
 
 function countBy(key) {
   const m = new Map();
@@ -507,7 +508,12 @@ const CDN_DATA = "https://aka.doubaocdn.com/s/wH7eh5lssq";
 
 async function boot() {
   try {
-    await loadScript(CDN_DATA);
+    try {
+      await loadScript(CDN_DATA);
+    } catch (e) {
+      window.IMGDATA = window.IMGDATA || {};
+      console.warn('[catalog] image bundle unavailable, product data will still load');
+    }
     const pList = await fetch('data/plist.json').then(r => r.json());
     const groups = await Promise.all(pList.map(f => fetch(f).then(r => r.json())));
     allProducts = groups.flat();
