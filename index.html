@@ -413,12 +413,15 @@ const GLYPH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   + '<circle cx="17.5" cy="9.5" r="1.6"/></svg>';
 
 let all = [];
+let haveImg = new Set();
 let shown = PAGE_SIZE;
 let state = { q: '', cat: null, brand: null, sort: 'default' };
 
 function tileHTML(p) {
-  return '<div class="tile">'
-    + '<img src="img/' + p.id + '.webp" alt="' + esc(p.model) + '" loading="lazy" onerror="this.remove()">'
+  const img = haveImg.has(p.id)
+    ? '<img src="img/' + p.id + '.webp" alt="' + esc(p.model) + '" loading="lazy" onerror="this.remove()">'
+    : '';
+  return '<div class="tile">' + img
     + '<div class="tile-ph">' + GLYPH + '<span>photo on request</span></div>'
     + '</div>';
 }
@@ -560,6 +563,7 @@ async function getJSON(url, tries) {
 
 async function boot() {
   try {
+    try { haveImg = new Set(await getJSON('data/imgindex.json', 2)); } catch (e) { haveImg = new Set(); }
     const list = await getJSON('data/plist.json');
     const groups = await Promise.all(list.map(f => getJSON(f).catch(() => [])));
     all = groups.flat();
