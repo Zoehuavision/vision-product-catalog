@@ -27,3 +27,7 @@
 ## 0.3.2 — 2026-12-27
 - Trim excess white or transparent margins from product photos before export.
 - Scale photos proportionally to fill more of the template picture cell without stretching.
+
+## 0.3.3 — 2026-12-27
+- Removed the conservative 3× enlargement cap so small cropped product photos can fill the template picture cell.
+- Continue to preserve each image's aspect ratio within the available cell bounds.
