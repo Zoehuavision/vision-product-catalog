@@ -12,3 +12,9 @@
 - Added Excel quotation export with embedded photos and a template-aligned item table.
 - Added port, payment terms and delivery time fields, and quote filename generation with date and customer name.
 - Excel export requires every quote row to have a photo; matching prices and business terms still require human confirmation.
+
+## 0.3.0 — 2026-12-27
+- Added local selection of the user's original USD or CNY Excel template.
+- Fill the selected template in the browser while preserving its layout and fixed images; template files are not uploaded or committed to the public repository.
+- Added customer address, phone, email and shipping cost inputs.
+- Preserve the USD and CNY templates' different product-row counts and totals placement.
