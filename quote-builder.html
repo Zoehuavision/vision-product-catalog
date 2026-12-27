@@ -45,10 +45,10 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 <div><label for="customer">Customer (optional)</label><input id="customer" placeholder="Customer name"></div>
 <div><label for="quoteRef">Quote reference (optional)</label><input id="quoteRef" placeholder="e.g. Q-2026-001"></div>
 <div><label for="currency">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option></select></div>
-<div><label for="validity">Validity (optional)</label><input id="validity" placeholder="e.g. 15 days"></div><div><label for="port">Port of shipment (optional)</label><input id="port" placeholder="e.g. Fuan, China"></div><div><label for="payment">Payment terms (optional)</label><input id="payment" placeholder="e.g. 100% before shipment"></div><div><label for="delivery">Delivery time (optional)</label><input id="delivery" placeholder="e.g. 20 working days"></div>
+<div><label for="validity">Validity (optional)</label><input id="validity" placeholder="e.g. 15 days"></div><div><label for="shipping">Shipping cost (optional)</label><input id="shipping" type="number" min="0" step="0.01" placeholder="0"></div><div><label for="templateFile">Your Excel template (.xlsx)</label><input id="templateFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div><div><label for="customerAddress">Customer address (optional)</label><input id="customerAddress"></div><div><label for="customerPhone">Customer phone (optional)</label><input id="customerPhone"></div><div><label for="customerEmail">Customer email (optional)</label><input id="customerEmail"></div><div><label for="port">Port of shipment (optional)</label><input id="port" placeholder="e.g. Fuan, China"></div><div><label for="payment">Payment terms (optional)</label><input id="payment" placeholder="e.g. 100% before shipment"></div><div><label for="delivery">Delivery time (optional)</label><input id="delivery" placeholder="e.g. 20 working days"></div>
 </div>
-<div class="notice">This is a draft helper. Please confirm the model, unit price, lead time and commercial terms before sending a quotation.</div>
-<div class="row-actions"><button id="excelBtn">Download Excel with photos</button><button class="secondary" id="exportBtn">Download CSV</button><button class="secondary" id="printBtn">Print / Save as PDF</button></div>
+<div class="notice">Select your original USD or CNY Excel template below. It is processed in this browser and never uploaded. The exported workbook keeps its layout and fixed images, adds product photos, and saves as a new file.</div>
+<div class="row-actions"><button id="excelBtn">Fill my Excel template + photos</button><button class="secondary" id="exportBtn">Download CSV</button><button class="secondary" id="printBtn">Print / Save as PDF</button></div>
 <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>#</th><th>Customer model</th><th>Catalog match / suggestion</th><th>Product photo</th><th>Category</th><th>Qty</th><th>Unit price</th><th>Amount</th><th class="removeCol"></th></tr></thead><tbody id="rows"><tr><td colspan="9" class="muted">Paste a list above and click Match products.</td></tr></tbody></table></div>
 <div class="total">Total <span id="total">—</span></div>
 </section>
@@ -137,42 +137,121 @@ function pngDataFromSource(source){
  return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{const c=document.createElement("canvas");const scale=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/png").split(",")[1])}catch(e){reject(e)}};img.onerror=()=>reject(new Error("A product photo could not be loaded"));img.src=source});
 }
 function safeName(s){return String(s||"Customer").trim().replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g,"-").slice(0,60)||"Customer"}
+
+function loadJSZip(){
+ if(window.JSZip)return Promise.resolve(window.JSZip);
+ if(window.jsZipLoad)return window.jsZipLoad;
+ window.jsZipLoad=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";script.onload=()=>window.JSZip?resolve(window.JSZip):reject(new Error("JSZip did not load"));script.onerror=()=>reject(new Error("Template reader could not load"));document.head.appendChild(script)});
+ return window.jsZipLoad;
+}
+function zipPath(base,target){
+ const parts=(base+"/"+target).split("/"),out=[];
+ for(const part of parts){if(!part||part===".")continue;if(part==="..")out.pop();else out.push(part)}
+ return out.join("/");
+}
+function nodeText(parent,ns,tag){return parent.getElementsByTagNameNS(ns,tag)[0]?.textContent||""}
+async function readTemplatePictures(buffer){
+ const JSZip=await loadJSZip(),zip=await JSZip.loadAsync(buffer);
+ const drawingPath="xl/drawings/drawing1.xml",relsPath="xl/drawings/_rels/drawing1.xml.rels";
+ const drawingFile=zip.file(drawingPath),relsFile=zip.file(relsPath);if(!drawingFile||!relsFile)return [];
+ const XDR="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing",A="http://schemas.openxmlformats.org/drawingml/2006/main",R="http://schemas.openxmlformats.org/officeDocument/2006/relationships",PKG="http://schemas.openxmlformats.org/package/2006/relationships";
+ const doc=new DOMParser().parseFromString(await drawingFile.async("text"),"application/xml");
+ const relDoc=new DOMParser().parseFromString(await relsFile.async("text"),"application/xml"),relMap=new Map();
+ Array.from(relDoc.getElementsByTagNameNS(PKG,"Relationship")).forEach(r=>relMap.set(r.getAttribute("Id"),r.getAttribute("Target")));
+ const anchors=[...Array.from(doc.getElementsByTagNameNS(XDR,"oneCellAnchor")),...Array.from(doc.getElementsByTagNameNS(XDR,"twoCellAnchor"))],result=[];
+ for(const anchor of anchors){
+  const from=anchor.getElementsByTagNameNS(XDR,"from")[0];if(!from)continue;
+  const col=Number(nodeText(from,XDR,"col")),row=Number(nodeText(from,XDR,"row"));
+  if(row===22&&col===4)continue;
+  const blip=anchor.getElementsByTagNameNS(A,"blip")[0],target=blip&&relMap.get(blip.getAttributeNS(R,"embed"));if(!target)continue;
+  const imagePath=zipPath("xl/drawings",target),image=zip.file(imagePath);if(!image)continue;
+  const to=anchor.getElementsByTagNameNS(XDR,"to")[0],ext=anchor.getElementsByTagNameNS(XDR,"ext")[0];
+  const item={base64:await image.async("base64"),extension:(target.split(".").pop()||"png").toLowerCase(),col,row};
+  if(to)item.to={col:Number(nodeText(to,XDR,"col")),row:Number(nodeText(to,XDR,"row"))};
+  else if(ext)item.size={width:Number(ext.getAttribute("cx"))/9525,height:Number(ext.getAttribute("cy"))/9525};
+  result.push(item);
+ }
+ return result;
+}
+function setTemplateText(ws,address,value){const c=ws.getCell(address);if(c.isMerged&&c.master.address!==address)c.master.value=value;else c.value=value}
+function setBuyerField(ws,labelAddress,value){
+ const label=ws.getCell(labelAddress),row=label.row,startCol=label.col+1;
+ for(let col=startCol;col<=8;col++){
+  const c=ws.getCell(row,col),v=typeof c.value==="string"?c.value.trim():"";
+  if(v&&/(company|address|phone|email|mobile|公司|地址|电话|手机|邮箱)/i.test(v))continue;
+  if(c.isMerged&&c.master.address!==c.address){if(c.master.value)continue;c.master.value=value;return}
+  if(!v){c.value=value;return}
+  if(col===startCol){c.value=value;return}
+ }
+}
+function copyCellStyle(source,target){try{target.style=JSON.parse(JSON.stringify(source.style))}catch(e){}}
 async function exportExcel(){
  if(!rows.length){alert("Paste a customer list and match products first.");return}
+ const template=$("templateFile").files?.[0];
+ if(!template){alert("Please choose your original USD or CNY Excel template first.");return}
  const missing=rows.map((r,i)=>photoSource(r)?-1:i).filter(i=>i>=0);
- if(missing.length){alert("These rows need a product photo before Excel export: "+missing.map(i=>i+1).join(", ")+". Use Add / replace photo in the row.");return}
- const btn=$("excelBtn");btn.disabled=true;btn.textContent="Preparing Excel…";
+ if(missing.length){alert("Rows "+missing.map(i=>i+1).join(", ")+" need a photo before export. Add a picture in each row.");return}
+ const btn=$("excelBtn");btn.disabled=true;btn.textContent="Filling your template…";
  try{
-  const ExcelJS=await loadExcelJS(),wb=new ExcelJS.Workbook();
-  wb.creator="VISION Machinery & Electric Co., Ltd.";wb.created=new Date();wb.modified=new Date();
-  const ws=wb.addWorksheet("Quotation",{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.25,right:.25,top:.35,bottom:.35,header:.15,footer:.15}}});
-  ws.columns=[{width:7},{width:18},{width:19},{width:27},{width:18},{width:11},{width:16},{width:17}];
-  ws.mergeCells("A1:H1");ws.getCell("A1").value="VISION MACHINERY & ELECTRIC CO., LTD.";ws.getCell("A1").font={name:"Arial",size:18,bold:true,color:{argb:"FF173845"}};ws.getCell("A1").alignment={horizontal:"center",vertical:"middle"};ws.getRow(1).height=30;
-  ws.mergeCells("A2:H2");ws.getCell("A2").value="PROFORMA INVOICE / QUOTATION";ws.getCell("A2").font={name:"Arial",size:14,bold:true,color:{argb:"FF173845"}};ws.getCell("A2").alignment={horizontal:"center",vertical:"middle"};ws.getRow(2).height=24;
-  const date=new Date(),dateText=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
-  [["A4","Quote No."],["C4","Date"],["E4","Currency"],["G4","Status"]].forEach(([cell,label])=>{ws.getCell(cell).value=label;ws.getCell(cell).font={bold:true,color:{argb:"FF52616C"}}});
-  ws.getCell("B4").value=$("quoteRef").value||"Draft";ws.getCell("D4").value=dateText;ws.getCell("F4").value=$("currency").value;ws.getCell("H4").value="Draft";
-  ws.getCell("A5").value="Customer";ws.getCell("A5").font={bold:true,color:{argb:"FF52616C"}};ws.mergeCells("B5:H5");ws.getCell("B5").value=$("customer").value||"";
-  [["A7","Port of Shipment","port"],["C7","Terms of Payment","payment"],["E7","Delivery Time","delivery"],["G7","Validity","validity"]].forEach(([cell,label,id])=>{ws.getCell(cell).value=label;ws.getCell(cell).font={bold:true,color:{argb:"FF52616C"}};ws.getCell(String.fromCharCode(cell.charCodeAt(0)+1)+"7").value=$(id).value||""});
-  ws.mergeCells("A9:H9");ws.getCell("A9").value="DESCRIPTION OF GOODS";ws.getCell("A9").font={bold:true,color:{argb:"FFFFFFFF"}};ws.getCell("A9").fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF173845"}};ws.getCell("A9").alignment={vertical:"middle"};ws.getRow(9).height=22;
-  const heads=["No.","Item Type","Model","Description","Picture","Quantity","Unit Price","Total Amount"];
-  heads.forEach((v,i)=>{const c=ws.getCell(10,i+1);c.value=v;c.font={bold:true,color:{argb:"FF173845"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE6EEF1"}};c.alignment={horizontal:"center",vertical:"middle",wrapText:true};c.border={top:{style:"thin",color:{argb:"FF9DAEB6"}},bottom:{style:"thin",color:{argb:"FF9DAEB6"}},left:{style:"thin",color:{argb:"FF9DAEB6"}},right:{style:"thin",color:{argb:"FF9DAEB6"}}}});
-  ws.getRow(10).height=28;
-  const symbol=$("currency").value==="CNY"?"¥":$("currency").value==="EUR"?"€":$("currency").value==="GBP"?"£":"$";
-  for(let i=0;i<rows.length;i++){
-   const r=rows[i],p=r.product||{},n=11+i,price=Number(r.price);
-   const vals=[i+1,p.category||"Needs review",p.model||"",("Customer model: "+r.model)+(p.brand?"\nBrand: "+p.brand:""),"",r.qty,Number.isFinite(price)?price:null,{formula:"F"+n+"*G"+n}];
-   vals.forEach((v,j)=>{const c=ws.getCell(n,j+1);c.value=v;c.alignment={horizontal:j===3?"left":"center",vertical:"middle",wrapText:true};c.border={top:{style:"thin",color:{argb:"FFD5DDE1"}},bottom:{style:"thin",color:{argb:"FFD5DDE1"}},left:{style:"thin",color:{argb:"FFD5DDE1"}},right:{style:"thin",color:{argb:"FFD5DDE1"}}};if(j===6||j===7)c.numFmt=symbol+"#,##0.00";});
-   ws.getRow(n).height=66;
-   const b64=await pngDataFromSource(photoSource(r));const imageId=wb.addImage({base64:b64,extension:"png"});
-   ws.addImage(imageId,{tl:{col:4.08,row:n-0.92},br:{col:4.92,row:n-0.08}});
+  const ExcelJS=await loadExcelJS(),arrayBuffer=await template.arrayBuffer();
+  const fixedPictures=await readTemplatePictures(arrayBuffer);
+  const wb=new ExcelJS.Workbook();await wb.xlsx.load(arrayBuffer);
+  const ws=wb.worksheets[0];if(!ws)throw new Error("The selected workbook has no worksheet");
+  const baseItemStart=23,baseItemCount=10,insertAt=33,extra=Math.max(0,rows.length-baseItemCount);
+  if(extra){
+   const empty=Array.from({length:extra},()=>Array(18).fill(null));ws.insertRows(insertAt,empty);
+   const source=ws.getRow(32);
+   for(let i=0;i<extra;i++){const target=ws.getRow(insertAt+i);target.height=source.height;for(let col=1;col<=18;col++)copyCellStyle(source.getCell(col),target.getCell(col))}
   }
-  const totalRow=11+rows.length;ws.mergeCells("A"+totalRow+":G"+totalRow);ws.getCell("A"+totalRow).value="TOTAL";ws.getCell("A"+totalRow).font={bold:true,size:12};ws.getCell("A"+totalRow).alignment={horizontal:"right"};ws.getCell("H"+totalRow).value={formula:"SUM(H11:H"+(totalRow-1)+")"};ws.getCell("H"+totalRow).numFmt=symbol+"#,##0.00";ws.getCell("H"+totalRow).font={bold:true,size:12};ws.getRow(totalRow).height=24;
-  ws.views=[{state:"frozen",ySplit:10}];
-  const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="Proforma_Invoice_Quotation_"+dateText.replace(/-/g,"")+"_"+safeName($("customer").value)+".xlsx";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
- }catch(err){console.error(err);alert("Excel export could not finish. Please check your internet connection and confirm the catalog photos loaded.");}
- finally{btn.disabled=false;btn.textContent="Download Excel with photos"}
+  const itemCount=Math.max(baseItemCount,rows.length),shippingRow=baseItemStart+itemCount,totalRow=shippingRow+1;
+  for(let r=baseItemStart;r<baseItemStart+itemCount;r++)for(let c=1;c<=8;c++)ws.getCell(r,c).value=null;
+  const date=new Date(),dateText=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(date);
+  const day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("");
+  const existingNo=String(ws.getCell("A2").value||"");
+  const noCell=existingNo.toUpperCase().startsWith("NO.")?"A2":"A3",dateCell=noCell==="A2"?"A3":"A4";
+  setTemplateText(ws,noCell,"NO.: "+($("quoteRef").value||("Q"+day)));
+  setTemplateText(ws,dateCell,"Date: "+dateText);
+  setBuyerField(ws,"F11",$("customer").value||"");
+  setBuyerField(ws,"F13",$("customerAddress").value||"");
+  setBuyerField(ws,"F14",$("customerPhone").value||"");
+  setBuyerField(ws,"F15",$("customerEmail").value||"");
+  setTemplateText(ws,"A18",$("port").value||"");
+  setTemplateText(ws,"D18",$("payment").value||"");
+  setTemplateText(ws,"F18",$("delivery").value||"");
+  for(let i=0;i<rows.length;i++){
+   const r=rows[i],p=r.product||{},n=baseItemStart+i,price=Number(r.price);
+   ws.getCell(n,1).value=i+1;ws.getCell(n,2).value=p.category||"Needs review";
+   ws.getCell(n,3).value=p.model||r.model;
+   ws.getCell(n,4).value=(p.brand?"Brand: "+p.brand+"\n":"")+"Customer model: "+r.model;
+   ws.getCell(n,5).value=null;ws.getCell(n,6).value=Number(r.qty)||0;
+   ws.getCell(n,7).value=r.price!==""&&Number.isFinite(price)?price:null;
+   ws.getCell(n,8).value={formula:'IF(F'+n+'*G'+n+'=0,"",F'+n+'*G'+n+')'};
+   const src=ws.getRow(n),templateRow=ws.getRow(23);
+   src.height=templateRow.height||50;
+  }
+  const shipping=Number($("shipping").value)||0,itemsTotal=rows.reduce((sum,r)=>sum+(Number(r.price)||0)*(Number(r.qty)||0),0);
+  const shipCell=ws.getCell("H"+shippingRow);
+  if(shipCell.isMerged){setTemplateText(ws,"A"+shippingRow,"SHIPPING COST: "+($("currency").value==="CNY"?"CNY ":"USD ")+shipping.toFixed(2))}
+  else{shipCell.value=shipping}
+  const totalCell=ws.getCell("H"+totalRow);
+  if(totalCell.isMerged){setTemplateText(ws,"A"+totalRow,"TOTAL AMOUNT: "+($("currency").value==="CNY"?"CNY ":"USD ")+(itemsTotal+shipping).toFixed(2))}
+  else{setTemplateText(ws,"A"+totalRow,"TOTAL");totalCell.value={formula:"SUM(H"+baseItemStart+":H"+shippingRow+")"}}
+  try{const pr=String(ws.pageSetup.printArea||"");const m=pr.match(/(\d+)\s*$/);if(m)ws.pageSetup.printArea="A1:H"+(Number(m[1])+extra)}catch(e){}
+  ws.pageSetup.fitToPage=true;ws.pageSetup.fitToWidth=1;ws.pageSetup.fitToHeight=0;ws.pageSetup.orientation="landscape";
+  for(const pic of fixedPictures){
+   const imageId=wb.addImage({base64:pic.base64,extension:pic.extension});
+   const shift=pic.row>=32?extra:0,tl={col:pic.col,row:pic.row+shift};
+   if(pic.to)ws.addImage(imageId,{tl,br:{col:pic.to.col,row:pic.to.row+shift}});
+   else if(pic.size)ws.addImage(imageId,{tl,ext:pic.size});
+  }
+  for(let i=0;i<rows.length;i++){
+   const b64=await pngDataFromSource(photoSource(rows[i])),id=wb.addImage({base64:b64,extension:"png"}),n=baseItemStart+i;
+   ws.addImage(id,{tl:{col:4.08,row:n-0.92},br:{col:4.92,row:n-0.08}});
+  }
+  const out=await wb.xlsx.writeBuffer(),blob=new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="Proforma_Invoice_Quotation_"+day+"_"+safeName($("customer").value)+".xlsx";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+ }catch(err){console.error(err);alert("Could not fill the selected Excel template. Please choose a standard .xlsx file, then retry. The original workbook was not changed.");}
+ finally{btn.disabled=false;btn.textContent="Fill my Excel template + photos"}
 }
 $("matchBtn").addEventListener("click",matchRows);
 $("clearBtn").addEventListener("click",()=>{$("inputModels").value="";rows=[];render()});
