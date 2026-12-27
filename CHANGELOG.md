@@ -18,3 +18,8 @@
 - Fill the selected template in the browser while preserving its layout and fixed images; template files are not uploaded or committed to the public repository.
 - Added customer address, phone, email and shipping cost inputs.
 - Preserve the USD and CNY templates' different product-row counts and totals placement.
+
+## 0.3.1 — 2026-12-27
+- Preserve product photo aspect ratios when embedding them in the Excel template.
+- Remove original sample product images before adding selected product photos, while retaining the template's fixed images.
+- Update the displayed tool version.
