@@ -12,7 +12,7 @@ main{max-width:1180px;margin:24px auto;padding:0 18px 60px}.card{background:whit
 h1{font-size:26px;margin:0 0 6px}h2{font-size:17px;margin:0 0 14px}.muted{color:#62707b;font-size:13px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 label{display:block;font-size:12px;font-weight:700;color:#52616c;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cfd8de;border-radius:7px;padding:10px 11px;font:inherit;background:#fff;color:#19212b}
 textarea{min-height:160px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
-button,.button{border:0;border-radius:7px;background:#0e5966;color:white;padding:10px 14px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button,.button{border:0;border-radius:7px;background:#0e5966;color:white;padding:10px 14px;font:600 13px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;color:#193441}.secondary:hover{background:#dbe6eb}.danger{background:#fff0ef;color:#a12f27}.danger:hover{background:#ffe1df}
 .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.ok{background:#e6f5ee;color:#177143}.needs{background:#fff2d7;color:#8a5a00}.manual{background:#e9eefc;color:#344f9b}
 .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:880px}th,td{border-bottom:1px solid #e8edf0;padding:9px 8px;text-align:left;vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#65737d;background:#f8fafb}td input{padding:7px 8px;min-width:86px}td .qty{width:76px;min-width:64px}td .price{width:112px}
@@ -105,8 +105,8 @@ function render(){
   }).join("");
   body.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{const p=products.find(x=>x.id===b.dataset.id);if(p){rows[+b.dataset.pick].product=p;rows[+b.dataset.pick].manual=true;render()}}));
   body.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{rows.splice(+b.dataset.remove,1);render()}));
-  body.querySelectorAll("[data-qty]").forEach(e=>e.addEventListener("input",()=>{rows[+e.dataset.qty].qty=Number(e.value)||0;render()}));
-  body.querySelectorAll("[data-price]").forEach(e=>e.addEventListener("input",()=>{rows[+e.dataset.price].price=e.value;render()}));
+  body.querySelectorAll("[data-qty]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.qty].qty=Number(e.value)||0;render()}));
+  body.querySelectorAll("[data-price]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.price].price=e.value;render()}));
   updateTotal();
 }
 function updateTotal(){
