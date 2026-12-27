@@ -1,2 +1,6 @@
 # vision-product-catalog
 Vision Machinery online product catalog — AVR, controllers, governors, sensors, rectifiers, ATS, engine parts and more. Searchable by model, category and brand series.
+
+## Bulk quote draft
+
+Open the published [bulk quote draft](https://zoehuavision.github.io/vision-product-catalog/quote-builder.html) to paste customer model lists, review catalog matches, enter prices, and export a CSV or print a PDF. Version history is tracked in Git; see [CHANGELOG.md](CHANGELOG.md). Draft quote data stays in the browser.
