@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 </style>
 </head>
 <body>
-<header><div><strong>VISION · BULK QUOTE DRAFT</strong><br><small>Version 0.1.0 · Local draft, no data is uploaded</small></div><a href="./">← Product catalog</a></header>
+<header><div><strong>VISION · BULK QUOTE DRAFT</strong><br><small>Version 0.3.1 · Template and quote data stay in this browser</small></div><a href="./">← Product catalog</a></header>
 <main>
 <section class="card">
 <h1>Turn a customer model list into a quote draft</h1>
@@ -134,7 +134,7 @@ function loadExcelJS(){
   return window.excelJsLoad;
 }
 function pngDataFromSource(source){
- return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{const c=document.createElement("canvas");const scale=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/png").split(",")[1])}catch(e){reject(e)}};img.onerror=()=>reject(new Error("A product photo could not be loaded"));img.src=source});
+ return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{const maxW=80,maxH=48,scale=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);const width=Math.max(1,Math.round(img.naturalWidth*scale)),height=Math.max(1,Math.round(img.naturalHeight*scale));const c=document.createElement("canvas");c.width=width;c.height=height;c.getContext("2d").drawImage(img,0,0,width,height);resolve({base64:c.toDataURL("image/png").split(",")[1],width,height})}catch(e){reject(e)}};img.onerror=()=>reject(new Error("A product photo could not be loaded"));img.src=source});
 }
 function safeName(s){return String(s||"Customer").trim().replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g,"-").slice(0,60)||"Customer"}
 
@@ -197,6 +197,7 @@ async function exportExcel(){
   const fixedPictures=await readTemplatePictures(arrayBuffer);
   const wb=new ExcelJS.Workbook();await wb.xlsx.load(arrayBuffer);
   const ws=wb.worksheets[0];if(!ws)throw new Error("The selected workbook has no worksheet");
+  if(Array.isArray(ws._media))ws._media=ws._media.filter(m=>m.type!=="image");
   const baseItemStart=23,cnyTemplate=ws.getCell("A31").isMerged,insertAt=cnyTemplate?31:33,baseItemCount=insertAt-baseItemStart,extra=Math.max(0,rows.length-baseItemCount);
   if(extra){
    const empty=Array.from({length:extra},()=>Array(18).fill(null));ws.insertRows(insertAt,empty);
@@ -245,8 +246,8 @@ async function exportExcel(){
    else if(pic.size)ws.addImage(imageId,{tl,ext:pic.size});
   }
   for(let i=0;i<rows.length;i++){
-   const b64=await pngDataFromSource(photoSource(rows[i])),id=wb.addImage({base64:b64,extension:"png"}),n=baseItemStart+i;
-   ws.addImage(id,{tl:{col:4.08,row:n-0.92},br:{col:4.92,row:n-0.08}});
+   const photo=await pngDataFromSource(photoSource(rows[i])),id=wb.addImage({base64:photo.base64,extension:"png"}),n=baseItemStart+i;
+   ws.addImage(id,{tl:{col:4.08,row:n-0.9},ext:{width:photo.width,height:photo.height}});
   }
   const out=await wb.xlsx.writeBuffer(),blob=new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
   const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="Proforma_Invoice_Quotation_"+day+"_"+safeName($("customer").value)+".xlsx";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
