@@ -197,10 +197,10 @@ async function exportExcel(){
   const fixedPictures=await readTemplatePictures(arrayBuffer);
   const wb=new ExcelJS.Workbook();await wb.xlsx.load(arrayBuffer);
   const ws=wb.worksheets[0];if(!ws)throw new Error("The selected workbook has no worksheet");
-  const baseItemStart=23,baseItemCount=10,insertAt=33,extra=Math.max(0,rows.length-baseItemCount);
+  const baseItemStart=23,cnyTemplate=ws.getCell("A31").isMerged,insertAt=cnyTemplate?31:33,baseItemCount=insertAt-baseItemStart,extra=Math.max(0,rows.length-baseItemCount);
   if(extra){
    const empty=Array.from({length:extra},()=>Array(18).fill(null));ws.insertRows(insertAt,empty);
-   const source=ws.getRow(32);
+   const source=ws.getRow(insertAt-1);
    for(let i=0;i<extra;i++){const target=ws.getRow(insertAt+i);target.height=source.height;for(let col=1;col<=18;col++)copyCellStyle(source.getCell(col),target.getCell(col))}
   }
   const itemCount=Math.max(baseItemCount,rows.length),shippingRow=baseItemStart+itemCount,totalRow=shippingRow+1;
@@ -240,7 +240,7 @@ async function exportExcel(){
   ws.pageSetup.fitToPage=true;ws.pageSetup.fitToWidth=1;ws.pageSetup.fitToHeight=0;ws.pageSetup.orientation="landscape";
   for(const pic of fixedPictures){
    const imageId=wb.addImage({base64:pic.base64,extension:pic.extension});
-   const shift=pic.row>=32?extra:0,tl={col:pic.col,row:pic.row+shift};
+   const shift=pic.row>=insertAt-1?extra:0,tl={col:pic.col,row:pic.row+shift};
    if(pic.to)ws.addImage(imageId,{tl,br:{col:pic.to.col,row:pic.to.row+shift}});
    else if(pic.size)ws.addImage(imageId,{tl,ext:pic.size});
   }
