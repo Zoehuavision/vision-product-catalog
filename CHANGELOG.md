@@ -23,3 +23,7 @@
 - Preserve product photo aspect ratios when embedding them in the Excel template.
 - Remove original sample product images before adding selected product photos, while retaining the template's fixed images.
 - Update the displayed tool version.
+
+## 0.3.2 — 2026-12-27
+- Trim excess white or transparent margins from product photos before export.
+- Scale photos proportionally to fill more of the template picture cell without stretching.
