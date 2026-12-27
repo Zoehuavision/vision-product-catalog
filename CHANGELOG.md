@@ -6,3 +6,9 @@
 - Supports pasted model and quantity lists, exact matching, and manual candidate confirmation.
 - Adds editable quantities and prices, total calculation, CSV export, and print-to-PDF.
 - Keeps the draft in the browser; no quote data is sent to a server.
+
+## 0.2.0 — 2026-12-27
+- Added product photo previews from the catalog and manual photo upload for quote rows.
+- Added Excel quotation export with embedded photos and a template-aligned item table.
+- Added port, payment terms and delivery time fields, and quote filename generation with date and customer name.
+- Excel export requires every quote row to have a photo; matching prices and business terms still require human confirmation.
