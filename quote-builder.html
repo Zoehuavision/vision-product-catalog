@@ -53,7 +53,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 <div class="total">Total <span id="total">—</span></div>
 </section>
 </main>
-<footer>Product matches are based on the current catalog data. Unmatched models remain in the draft for manual checking.</footer>
+<footer>Product matches and available catalog photos come from the current catalog. Unmatched models remain in the draft for manual checking; add a photo before Excel export.</footer>
 <script>
 const $=id=>document.getElementById(id);
 let products=[],rows=[],catalogPhotoIds=new Set();
@@ -96,7 +96,7 @@ function photoSource(r){if(r.photoData)return r.photoData;const key=r.product?.i
 function fileToPngData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/png"))};img.src=reader.result};reader.readAsDataURL(file)})}
 function render(){
   const body=$("rows");
-  if(!rows.length){body.innerHTML='<tr><td colspan="8" class="muted">No models yet. Paste a customer list above.</td></tr>';updateTotal();return}
+  if(!rows.length){body.innerHTML='<tr><td colspan="9" class="muted">No models yet. Paste a customer list above.</td></tr>';updateTotal();return}
   body.innerHTML=rows.map((r,i)=>{
     const opts=!r.product?candidates(r):[];
     const status=r.product?(r.manual?'<span class="status manual">Manually confirmed</span>':'<span class="status ok">Exact match</span>'):'<span class="status needs">Needs review</span>';
