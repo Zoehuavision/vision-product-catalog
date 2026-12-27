@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Quote Draft | VISION</title>
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#19212b;background:#f4f6f8;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header{background:#122532;color:#fff;padding:22px max(20px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{color:#d7e8ef}header strong{font-size:20px;letter-spacing:.05em}header small{color:#b7c8d0}
+main{max-width:1180px;margin:24px auto;padding:0 18px 60px}.card{background:white;border:1px solid #e1e6ea;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #14273308}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:17px;margin:0 0 14px}.muted{color:#62707b;font-size:13px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#52616c;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cfd8de;border-radius:7px;padding:10px 11px;font:inherit;background:#fff;color:#19212b}
+textarea{min-height:160px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+button,.button{border:0;border-radius:7px;background:#0e5966;color:white;padding:10px 14px;font:600 13px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;color:#193441}.secondary:hover{background:#dbe6eb}.danger{background:#fff0ef;color:#a12f27}.danger:hover{background:#ffe1df}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.ok{background:#e6f5ee;color:#177143}.needs{background:#fff2d7;color:#8a5a00}.manual{background:#e9eefc;color:#344f9b}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:880px}th,td{border-bottom:1px solid #e8edf0;padding:9px 8px;text-align:left;vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#65737d;background:#f8fafb}td input{padding:7px 8px;min-width:86px}td .qty{width:76px;min-width:64px}td .price{width:112px}
+.suggest{display:flex;flex-direction:column;gap:5px;margin-top:6px}.suggest button{background:#eef4f6;color:#21414b;padding:6px 8px;text-align:left;justify-content:flex-start;font-weight:500}
+.total{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:20px;font-weight:700;padding-top:16px}.notice{border-left:3px solid #d19a33;padding:10px 12px;background:#fff9e9;color:#694e18;font-size:13px;margin-top:10px}
+#loadState{font-size:13px;margin-top:10px}footer{text-align:center;color:#84919a;font-size:12px;padding:20px}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.card{padding:15px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}header{padding:10px 0;color:#000;background:#fff;border-bottom:1px solid #aaa}header a,#inputCard,.row-actions,.removeCol,footer{display:none!important}main{max-width:none;margin:0;padding:0}.card{border:0;box-shadow:none;padding:10px 0;margin:0}.card:not(#quoteCard){display:none}input,select{border:0;padding:0;background:transparent}table{min-width:0}td,th{font-size:10px;padding:5px 4px}.qty,.price{width:auto}.total{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><strong>VISION · BULK QUOTE DRAFT</strong><br><small>Version 0.1.0 · Local draft, no data is uploaded</small></div><a href="./">← Product catalog</a></header>
+<main>
+<section class="card">
+<h1>Turn a customer model list into a quote draft</h1>
+<p class="muted">Paste one model per line. Add a quantity with a tab, comma, semicolon, or “×”, for example <b>SX440 × 5</b>. A line with only a model defaults to quantity 1.</p>
+<div id="loadState">Loading product catalog…</div>
+</section>
+<section class="card" id="inputCard">
+<h2>1 · Paste customer request</h2>
+<label for="inputModels">Customer models and quantities</label>
+<textarea id="inputModels" placeholder="SX440 × 5&#10;MX321, 2&#10;ESD5500E&#10;Unknown model, 3"></textarea>
+<div class="row-actions"><button id="matchBtn">Match products</button><button class="secondary" id="clearBtn">Clear</button></div>
+<p class="muted">Matching uses the catalog model number after ignoring spaces and punctuation. Similar results are suggestions only; click a suggestion to confirm. No price is guessed.</p>
+</section>
+<section class="card" id="quoteCard">
+<h2>2 · Confirm matches, add prices, and print</h2>
+<div class="grid">
+<div><label for="customer">Customer (optional)</label><input id="customer" placeholder="Customer name"></div>
+<div><label for="quoteRef">Quote reference (optional)</label><input id="quoteRef" placeholder="e.g. Q-2026-001"></div>
+<div><label for="currency">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option></select></div>
+<div><label for="validity">Validity (optional)</label><input id="validity" placeholder="e.g. 15 days"></div>
+</div>
+<div class="notice">This is a draft helper. Please confirm the model, unit price, lead time and commercial terms before sending a quotation.</div>
+<div class="row-actions"><button class="secondary" id="exportBtn">Download CSV</button><button id="printBtn">Print / Save as PDF</button></div>
+<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>#</th><th>Customer model</th><th>Catalog match / suggestion</th><th>Category</th><th>Qty</th><th>Unit price</th><th>Amount</th><th class="removeCol"></th></tr></thead><tbody id="rows"><tr><td colspan="8" class="muted">Paste a list above and click Match products.</td></tr></tbody></table></div>
+<div class="total">Total <span id="total">—</span></div>
+</section>
+</main>
+<footer>Product matches are based on the current catalog data. Unmatched models remain in the draft for manual checking.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let products=[],rows=[];
+const norm=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function parseLine(line){
+  let model=line.trim(),qty=1;
+  const fields=line.split(/[\t,;|]/).map(s=>s.trim()).filter(Boolean);
+  if(fields.length>1 && /^\d+(?:\.\d+)?$/.test(fields[fields.length-1])){
+    qty=Number(fields.pop());model=fields.join(" ").trim();
+  }else{
+    const m=line.match(/^(.*?)\s+(?:x|×|\*)\s*(\d+(?:\.\d+)?)\s*$/i);
+    if(m){model=m[1].trim();qty=Number(m[2]);}
+  }
+  return {original:line.trim(),model,qty:Number.isFinite(qty)&&qty>0?qty:1,product:null,manual:false,price:""};
+}
+function similarity(a,b){
+  if(!a||!b)return 0;
+  if(a.includes(b)||b.includes(a))return Math.min(a.length,b.length)/Math.max(a.length,b.length);
+  const aa=new Set(a),bb=new Set(b);let common=0;aa.forEach(c=>{if(bb.has(c))common++});
+  return (2*common)/(aa.size+bb.size);
+}
+function candidates(row){
+  const q=norm(row.model);
+  if(!q)return [];
+  return products.map(p=>({p,score:similarity(q,norm(p.model))}))
+    .filter(x=>x.score>=.55).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.p);
+}
+function matchRows(){
+  const lines=$("inputModels").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  rows=lines.map(parseLine).map(r=>{
+    const exact=products.find(p=>norm(p.model)===norm(r.model));
+    if(exact)r.product=exact;
+    return r;
+  });
+  render();
+}
+function money(n){return new Intl.NumberFormat(undefined,{style:"currency",currency:$("currency").value,maximumFractionDigits:2}).format(n)}
+function amount(r){const p=Number(r.price);return r.price!==""&&Number.isFinite(p)?p*r.qty:null}
+function render(){
+  const body=$("rows");
+  if(!rows.length){body.innerHTML='<tr><td colspan="8" class="muted">No models yet. Paste a customer list above.</td></tr>';updateTotal();return}
+  body.innerHTML=rows.map((r,i)=>{
+    const opts=!r.product?candidates(r):[];
+    const status=r.product?(r.manual?'<span class="status manual">Manually confirmed</span>':'<span class="status ok">Exact match</span>'):'<span class="status needs">Needs review</span>';
+    const suggestions=opts.length?'<div class="suggest">'+opts.map(p=>'<button data-pick="'+i+'" data-id="'+escapeHtml(p.id)+'">'+escapeHtml(p.model)+' · '+escapeHtml(p.category)+' · '+escapeHtml(p.brand)+'</button>').join("")+'</div>':'';
+    const p=r.product;
+    const amt=amount(r);
+    return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(r.model)+'<br>'+status+'</td><td>'+ (p?escapeHtml(p.model):'No confirmed match')+suggestions+'</td><td>'+escapeHtml(p?.category||"—")+'</td><td><input class="qty" type="number" min="0.01" step="any" data-qty="'+i+'" value="'+r.qty+'"></td><td><input class="price" type="number" min="0" step="0.01" data-price="'+i+'" value="'+escapeHtml(r.price)+'" placeholder="Enter"></td><td>'+(amt===null?'—':money(amt))+'</td><td class="removeCol"><button class="danger" data-remove="'+i+'">×</button></td></tr>';
+  }).join("");
+  body.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{const p=products.find(x=>x.id===b.dataset.id);if(p){rows[+b.dataset.pick].product=p;rows[+b.dataset.pick].manual=true;render()}}));
+  body.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{rows.splice(+b.dataset.remove,1);render()}));
+  body.querySelectorAll("[data-qty]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.qty].qty=Number(e.value)||0;render()}));
+  body.querySelectorAll("[data-price]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.price].price=e.value;render()}));
+  updateTotal();
+}
+function updateTotal(){
+  const values=rows.map(amount).filter(x=>x!==null);
+  $("total").textContent=values.length?money(values.reduce((a,b)=>a+b,0)):"—";
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function exportCSV(){
+  const data=[["Customer", $("customer").value],["Quote reference",$("quoteRef").value],["Currency",$("currency").value],["Validity",$("validity").value],[],["Customer model","Catalog model","Category","Brand","Quantity","Unit price","Amount","Match status"]];
+  rows.forEach(r=>data.push([r.model,r.product?.model||"",r.product?.category||"",r.product?.brand||"",r.qty,r.price,amount(r)??"",r.product?(r.manual?"Manual confirmation":"Exact"):"Needs review"]));
+  data.push([],["Total","",$("total").textContent]);
+  const blob=new Blob(["\uFEFF"+data.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vision-quote-draft.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$("matchBtn").addEventListener("click",matchRows);
+$("clearBtn").addEventListener("click",()=>{$("inputModels").value="";rows=[];render()});
+$("currency").addEventListener("change",render);
+$("printBtn").addEventListener("click",()=>window.print());
+$("exportBtn").addEventListener("click",exportCSV);
+async function loadCatalog(){
+ try{
+   const list=await (await fetch("data/plist.json")).json();
+   const groups=await Promise.all(list.map(async path=>{const r=await fetch(path);if(!r.ok)throw new Error(path);return r.json()}));
+   products=groups.flat();
+   $("loadState").innerHTML='Catalog ready: <b>'+products.length+'</b> models loaded.';
+ }catch(err){$("loadState").textContent="Could not load catalog data. Open this page from the published product catalog, then reload."}
+}
+loadCatalog();
+</script>
+</body>
+</html>
