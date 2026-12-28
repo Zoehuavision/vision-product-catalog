@@ -460,8 +460,9 @@ let shown = PAGE_SIZE;
 let state = { q: '', cat: null, brand: null, sort: 'default' };
 
 function tileHTML(p) {
-  const img = haveImg.has(p.id)
-    ? '<img src="img/' + p.id + '.webp" alt="' + esc(p.model) + '" loading="lazy" onerror="this.remove()">'
+  const imageKey = p.imgkey || p.id;
+  const img = haveImg.has(imageKey)
+    ? '<img src="img/' + imageKey + '.webp" alt="' + esc(p.model) + '" loading="lazy" onerror="this.remove()">'
     : '';
   return '<div class="tile">' + img
     + '<div class="tile-ph">' + GLYPH + '<span>photo on request</span></div>'
