@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-27
+- Added imported product models, source remarks, weights, and catalog photos from the supplied workbook; excluded source pricing and stock fields from the public catalog.
+- Added product detail and weight display/search, and made duplicate model variants selectable in the quote builder.
+- Added automatic invoice numbers in the format VC-YYYY-MM-DD-### and ISO-format invoice dates.
+- Removed automatic brand text from the product description written into Excel quotations.
+
 ## 0.1.0 — 2026-12-27
 - Added a standalone bulk quote draft page.
 - Loads product models from the existing catalog data.

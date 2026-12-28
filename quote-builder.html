@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 </style>
 </head>
 <body>
-<header><div><strong>VISION · BULK QUOTE DRAFT</strong><br><small>Version 0.3.3 · Template and quote data stay in this browser</small></div><a href="./">← Product catalog</a></header>
+<header><div><strong>VISION · BULK QUOTE DRAFT</strong><br><small>Version 0.4.0 · Template and quote data stay in this browser</small></div><a href="./">← Product catalog</a></header>
 <main>
 <section class="card">
 <h1>Turn a customer model list into a quote draft</h1>
@@ -42,8 +42,8 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 <section class="card" id="quoteCard">
 <h2>2 · Confirm matches, add prices, and print</h2>
 <div class="grid">
-<div><label for="customer">Customer (optional)</label><input id="customer" placeholder="Customer name"></div>
-<div><label for="quoteRef">Quote reference (optional)</label><input id="quoteRef" placeholder="e.g. Q-2026-001"></div>
+<div><label for="customer">Customer company / name</label><input id="customer" placeholder="Customer name"></div>
+<div><label for="quoteRef">Invoice number (auto generated, editable)</label><input id="quoteRef" placeholder="VC-YYYY-MM-DD-000"></div>
 <div><label for="currency">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option></select></div>
 <div><label for="validity">Validity (optional)</label><input id="validity" placeholder="e.g. 15 days"></div><div><label for="shipping">Shipping cost (optional)</label><input id="shipping" type="number" min="0" step="0.01" placeholder="0"></div><div><label for="templateFile">Your Excel template (.xlsx)</label><input id="templateFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div><div><label for="customerAddress">Customer address (optional)</label><input id="customerAddress"></div><div><label for="customerPhone">Customer phone (optional)</label><input id="customerPhone"></div><div><label for="customerEmail">Customer email (optional)</label><input id="customerEmail"></div><div><label for="port">Port of shipment (optional)</label><input id="port" placeholder="e.g. Fuan, China"></div><div><label for="payment">Payment terms (optional)</label><input id="payment" placeholder="e.g. 100% before shipment"></div><div><label for="delivery">Delivery time (optional)</label><input id="delivery" placeholder="e.g. 20 working days"></div>
 </div>
@@ -79,13 +79,13 @@ function candidates(row){
   const q=norm(row.model);
   if(!q)return [];
   return products.map(p=>({p,score:similarity(q,norm(p.model))}))
-    .filter(x=>x.score>=.55).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.p);
+    .filter(x=>x.score>=.55).sort((a,b)=>b.score-a.score).slice(0,10).map(x=>x.p);
 }
 function matchRows(){
   const lines=$("inputModels").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   rows=lines.map(parseLine).map(r=>{
-    const exact=products.find(p=>norm(p.model)===norm(r.model));
-    if(exact)r.product=exact;
+    const exact=products.filter(p=>norm(p.model)===norm(r.model));
+    if(exact.length===1)r.product=exact[0];
     return r;
   });
   render();
@@ -100,7 +100,7 @@ function render(){
   body.innerHTML=rows.map((r,i)=>{
     const opts=!r.product?candidates(r):[];
     const status=r.product?(r.manual?'<span class="status manual">Manually confirmed</span>':'<span class="status ok">Exact match</span>'):'<span class="status needs">Needs review</span>';
-    const suggestions=opts.length?'<div class="suggest">'+opts.map(p=>'<button data-pick="'+i+'" data-id="'+escapeHtml(p.id)+'">'+escapeHtml(p.model)+' · '+escapeHtml(p.category)+' · '+escapeHtml(p.brand)+'</button>').join("")+'</div>':'';
+    const suggestions=opts.length?'<div class="suggest">'+opts.map(p=>'<button data-pick="'+i+'" data-id="'+escapeHtml(p.id)+'">'+escapeHtml(p.model)+' · '+escapeHtml(p.category)+(p.description?' · '+escapeHtml(p.description):'')+(p.weight_kg?' · '+escapeHtml(p.weight_kg)+' kg':'')+'</button>').join("")+'</div>':'';
     const p=r.product,amt=amount(r),photo=photoSource(r);
     const photoCell=(photo?'<img class="prod-photo" src="'+escapeHtml(photo)+'" alt="Product photo for '+escapeHtml(r.model)+'">':'<span class="muted">Photo needed</span>')
       +'<label class="photo-upload">Add / replace photo<input type="file" accept="image/*" data-photo="'+i+'"></label>';
@@ -127,6 +127,8 @@ function exportCSV(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vision-quote-draft.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
+function makeInvoiceNo(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0"),n=String(Math.floor(Math.random()*1000)).padStart(3,"0");return "VC-"+y+"-"+m+"-"+d+"-"+n}
+$("quoteRef").value=makeInvoiceNo();$("quoteRef").dataset.auto="true";$("quoteRef").addEventListener("input",()=>{$("quoteRef").dataset.auto="false"});
 function loadExcelJS(){
   if(window.ExcelJS)return Promise.resolve(window.ExcelJS);
   if(window.excelJsLoad)return window.excelJsLoad;
@@ -216,11 +218,11 @@ async function exportExcel(){
   }
   const itemCount=Math.max(baseItemCount,rows.length),shippingRow=baseItemStart+itemCount,totalRow=shippingRow+1;
   for(let r=baseItemStart;r<baseItemStart+itemCount;r++)for(let c=1;c<=8;c++)ws.getCell(r,c).value=null;
-  const date=new Date(),dateText=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(date);
-  const day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("");
+  const date=new Date(),day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"),dateText=day;
+  if(!$("quoteRef").value||($("quoteRef").dataset.auto==="true"&&!$("quoteRef").value.startsWith("VC-"+day)))$("quoteRef").value=makeInvoiceNo(date);
   const existingNo=String(ws.getCell("A2").value||"");
   const noCell=existingNo.toUpperCase().startsWith("NO.")?"A2":"A3",dateCell=noCell==="A2"?"A3":"A4";
-  setTemplateText(ws,noCell,"NO.: "+($("quoteRef").value||("Q"+day)));
+  setTemplateText(ws,noCell,"NO.: "+($("quoteRef").value||makeInvoiceNo(date)));
   setTemplateText(ws,dateCell,"Date: "+dateText);
   setBuyerField(ws,"F11",$("customer").value||"");
   setBuyerField(ws,"F13",$("customerAddress").value||"");
@@ -233,7 +235,7 @@ async function exportExcel(){
    const r=rows[i],p=r.product||{},n=baseItemStart+i,price=Number(r.price);
    ws.getCell(n,1).value=i+1;ws.getCell(n,2).value=p.category||"Needs review";
    ws.getCell(n,3).value=p.model||r.model;
-   ws.getCell(n,4).value=(p.brand?"Brand: "+p.brand+"\n":"")+"Customer model: "+r.model;
+   ws.getCell(n,4).value=(p.description?p.description+"\n":"")+"Customer model: "+r.model;
    ws.getCell(n,5).value=null;ws.getCell(n,6).value=Number(r.qty)||0;
    ws.getCell(n,7).value=r.price!==""&&Number.isFinite(price)?price:null;
    ws.getCell(n,8).value={formula:'IF(F'+n+'*G'+n+'=0,"",F'+n+'*G'+n+')'};

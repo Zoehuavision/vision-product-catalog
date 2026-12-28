@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "p849",
+  "model": "SE350A",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.25,
+  "imgkey": "p849"
+ },
+ {
+  "id": "p850",
+  "model": "5KW 5.5KW AVR",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "单相 棕色电容 450V 680UF 带散热片",
+  "weight_kg": 0.1,
+  "imgkey": "p850"
+ },
+ {
+  "id": "p851",
+  "model": "6KW",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "单相 450V680UF 棕色电容 带散热片",
+  "weight_kg": 0.26,
+  "imgkey": "p851"
+ },
+ {
+  "id": "p852",
+  "model": "6KW",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "三相 450V 680UF 棕色电容  带散热片",
+  "weight_kg": 0.28,
+  "imgkey": "p852"
+ },
+ {
+  "id": "p853",
+  "model": "7KW",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "三相 450V 680UF 棕色电容 带散热片",
+  "weight_kg": 0.25,
+  "imgkey": "p853"
+ },
+ {
+  "id": "p854",
+  "model": "DSR",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.32,
+  "imgkey": "p051"
+ },
+ {
+  "id": "p855",
+  "model": "R250",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "100% Original",
+  "weight_kg": 0.4,
+  "imgkey": "p038"
+ },
+ {
+  "id": "p856",
+  "model": "M40FA640A",
+  "category": "AVR",
+  "brand": "",
+  "page": null,
+  "description": "Source weight entry: 750; verify whether this is grams.",
+  "imgkey": "p054"
+ },
+ {
+  "id": "p857",
+  "model": "DSE3110",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "国产",
+  "weight_kg": 0.15,
+  "imgkey": "p857"
+ },
+ {
+  "id": "p858",
+  "model": "DSE3110",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "original",
+  "weight_kg": 0.15,
+  "imgkey": "p858"
+ },
+ {
+  "id": "p859",
+  "model": "DSE701AS",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.15,
+  "imgkey": "p859"
+ },
+ {
+  "id": "p860",
+  "model": "DSE701MS",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.15,
+  "imgkey": "p860"
+ },
+ {
+  "id": "p861",
+  "model": "DSE501K",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.4,
+  "imgkey": "p861"
+ },
+ {
+  "id": "p862",
+  "model": "DSE4520",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "replacement",
+  "imgkey": "p862"
+ },
+ {
+  "id": "p863",
+  "model": "DSE4520 mkii",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "100% Original\n(Made in UK)",
+  "imgkey": "p863"
+ },
+ {
+  "id": "p864",
+  "model": "DSE4620",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.3,
+  "imgkey": "p864"
+ },
+ {
+  "id": "p865",
+  "model": "DSE4620 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE4620 原装",
+  "weight_kg": 0.28,
+  "imgkey": "p865"
+ },
+ {
+  "id": "p866",
+  "model": "DSE5210",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "imgkey": "p866"
+ },
+ {
+  "id": "p867",
+  "model": "DSE5220",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE5220 (只能用于24V)",
+  "weight_kg": 0.9,
+  "imgkey": "p867"
+ },
+ {
+  "id": "p868",
+  "model": "DSE6020MKII 非原装 支持CAN",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.53,
+  "imgkey": "p868"
+ },
+ {
+  "id": "p869",
+  "model": "DSE6020MKII 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.5,
+  "imgkey": "p869"
+ },
+ {
+  "id": "p870",
+  "model": "DSE6110 MPU",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.5,
+  "imgkey": "p870"
+ },
+ {
+  "id": "p871",
+  "model": "DSE6110 不带电池 没有CAN",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.5,
+  "imgkey": "p871"
+ },
+ {
+  "id": "p872",
+  "model": "DSE6110 MKII 有电池 CAN",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.52,
+  "imgkey": "p872"
+ },
+ {
+  "id": "p873",
+  "model": "DSE6110MKII 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "imgkey": "p873"
+ },
+ {
+  "id": "p874",
+  "model": "DSE6110MKIII",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "imgkey": "p874"
+ },
+ {
+  "id": "p875",
+  "model": "7310",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE7310（有电池）",
+  "weight_kg": 0.86,
+  "imgkey": "p875"
+ },
+ {
+  "id": "p876",
+  "model": "7310MKII",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "100% Original\n(Made in UK)",
+  "weight_kg": 0.85,
+  "imgkey": "p876"
+ },
+ {
+  "id": "p877",
+  "model": "7320",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE7320 (可以兼容最新版软件）",
+  "weight_kg": 0.95,
+  "imgkey": "p194"
+ },
+ {
+  "id": "p878",
+  "model": "7320mkii",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE7320MKII （有电池） 默认黑金包装",
+  "imgkey": "p878"
+ },
+ {
+  "id": "p879",
+  "model": "7320mkii",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "国产",
+  "weight_kg": 0.98,
+  "imgkey": "p879"
+ },
+ {
+  "id": "p880",
+  "model": "7320mkii",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "100% Original\n(Made in UK)",
+  "weight_kg": 0.95,
+  "imgkey": "p880"
+ },
+ {
+  "id": "p881",
+  "model": "DSE7420 mkii 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "100% Original\n(Made in UK)",
+  "imgkey": "p881"
+ },
+ {
+  "id": "p882",
+  "model": "8610",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "TOP-quality\nCompatible with dse8610MKII original latest software",
+  "weight_kg": 0.88,
+  "imgkey": "p882"
+ },
+ {
+  "id": "p883",
+  "model": "7320",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "imgkey": "p194"
+ },
+ {
+  "id": "p884",
+  "model": "DSE8610MKII 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.8,
+  "imgkey": "p884"
+ },
+ {
+  "id": "p885",
+  "model": "DSE8620MKII 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DSE8620MKII 原装",
+  "weight_kg": 1.1,
+  "imgkey": "p885"
+ },
+ {
+  "id": "p886",
+  "model": "DGK105",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "60hz 暂不可用",
+  "weight_kg": 0.26,
+  "imgkey": "p886"
+ },
+ {
+  "id": "p887",
+  "model": "DGK155",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "50/60HZ可通用",
+  "weight_kg": 0.25,
+  "imgkey": "p887"
+ },
+ {
+  "id": "p888",
+  "model": "HGM410N\nDGS410N",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DGS410N",
+  "weight_kg": 0.39,
+  "imgkey": "p888"
+ },
+ {
+  "id": "p889",
+  "model": "DGS420N HGM420N",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DGS420N",
+  "weight_kg": 0.4,
+  "imgkey": "p889"
+ },
+ {
+  "id": "p890",
+  "model": "DGS4010N HGM4010N",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DGS4010N",
+  "weight_kg": 0.42,
+  "imgkey": "p890"
+ },
+ {
+  "id": "p891",
+  "model": "DGS4020N HGM4020N",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "DGS4020N",
+  "weight_kg": 0.42,
+  "imgkey": "p891"
+ },
+ {
+  "id": "p892",
+  "model": "DGS6120N (HGM6120N) 带USB",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "weight_kg": 0.73,
+  "imgkey": "p892"
+ },
+ {
+  "id": "p893",
+  "model": "HGM6110N DGS6110N",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "(带USB接口，不带时钟功能)",
+  "weight_kg": 0.71,
+  "imgkey": "p893"
+ },
+ {
+  "id": "p894",
+  "model": "HGM9310 MPU",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "原装众智",
+  "weight_kg": 1.2
+ },
+ {
+  "id": "p895",
+  "model": "HGM9310 CAN",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "原装众智",
+  "weight_kg": 1.2
+ },
+ {
+  "id": "p896",
+  "model": "HGM9320 MPU",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "原装众智"
+ },
+ {
+  "id": "p897",
+  "model": "HGM9320 CAN",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "原装众智"
+ },
+ {
+  "id": "p898",
+  "model": "HGM9510 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "众智原装",
+  "weight_kg": 1.23,
+  "imgkey": "p212"
+ },
+ {
+  "id": "p899",
+  "model": "IL3-AMF20",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "科迈原装控制器",
+  "weight_kg": 0.5,
+  "imgkey": "p899"
+ },
+ {
+  "id": "p900",
+  "model": "IL4-AMF20 原装",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "IL4-AMF20 原装",
+  "weight_kg": 0.6,
+  "imgkey": "p900"
+ },
+ {
+  "id": "p901",
+  "model": "IL4-AMF25 InteliLite 4 四代",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "18.3*12.3*5.6",
+  "weight_kg": 0.6,
+  "imgkey": "p901"
+ },
+ {
+  "id": "p902",
+  "model": "MRS10",
+  "category": "Controller",
+  "brand": "",
+  "page": null,
+  "description": "原装",
+  "imgkey": "p243"
+ },
+ {
+  "id": "p903",
+  "model": "ADC120-12V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "weight_kg": 2.2,
+  "imgkey": "p903"
+ },
+ {
+  "id": "p904",
+  "model": "ADC120-24V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "weight_kg": 2.2,
+  "imgkey": "p904"
+ },
+ {
+  "id": "p905",
+  "model": "ADC225-12V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "weight_kg": 3.8,
+  "imgkey": "p905"
+ },
+ {
+  "id": "p906",
+  "model": "ADC225-24V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "weight_kg": 3.8,
+  "imgkey": "p906"
+ },
+ {
+  "id": "p907",
+  "model": "ACD175-12V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "description": "ACD175-12V 旧款",
+  "weight_kg": 2.8,
+  "imgkey": "p907"
+ },
+ {
+  "id": "p908",
+  "model": "ACD175-24V",
+  "category": "Actuator",
+  "brand": "",
+  "page": null,
+  "description": "ACD175-24V 旧款",
+  "weight_kg": 2.8,
+  "imgkey": "p908"
+ },
+ {
+  "id": "p909",
+  "model": "1751-1267U1B1S5A 1751ES-12E7U1B1S5 SA-3933-12 SA-3766T-12",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "SA-3933-12 \n12V",
+  "weight_kg": 0.75,
+  "imgkey": "p909"
+ },
+ {
+  "id": "p910",
+  "model": "1751-2467U1B1S5A 1751ES-24E7U1B1S5 SA-3933-24 SA-3766T-24",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "24V",
+  "weight_kg": 0.75,
+  "imgkey": "p910"
+ },
+ {
+  "id": "p911",
+  "model": "SA-4562-T 12V  SA-4562-12  SA-5213-12",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "imgkey": "p911"
+ },
+ {
+  "id": "p912",
+  "model": "SA-4562-T 24V SA-4562-24 SA-5213-24",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "24V",
+  "imgkey": "p912"
+ },
+ {
+  "id": "p913",
+  "model": "XHQ-PTG(圆柱形）",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "ZL 24V 默认 NO 常开 通电拉",
+  "weight_kg": 0.5,
+  "imgkey": "p913"
+ },
+ {
+  "id": "p914",
+  "model": "XHQ-PTG (圆柱形）",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "ZL 12V 默认 NO 常开 通电拉",
+  "weight_kg": 0.5,
+  "imgkey": "p914"
+ },
+ {
+  "id": "p915",
+  "model": "XHQ-PT 24V",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "SL 默认 NO 常开 通电拉\n默认拉力值6kg",
+  "weight_kg": 0.5,
+  "imgkey": "p915"
+ },
+ {
+  "id": "p916",
+  "model": "XHQ-PT 12V",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "SL 默认 NO 常开 通电拉\n默认拉力值6kg",
+  "weight_kg": 0.5,
+  "imgkey": "p916"
+ },
+ {
+  "id": "p917",
+  "model": "1503ES-12A5UC9S",
+  "category": "Solenoid",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "imgkey": "p917"
+ },
+ {
+  "id": "p918",
+  "model": "3049555",
+  "category": "Gauge",
+  "brand": "",
+  "page": null,
+  "description": "10-32V",
+  "weight_kg": 0.3,
+  "imgkey": "p918"
+ },
+ {
+  "id": "p919",
+  "model": "FLG-12V",
+  "category": "Gauge",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "weight_kg": 0.14,
+  "imgkey": "p919"
+ },
+ {
+  "id": "p920",
+  "model": "FLG-24V",
+  "category": "Gauge",
+  "brand": "",
+  "page": null,
+  "description": "24V",
+  "weight_kg": 0.14,
+  "imgkey": "p920"
+ },
+ {
+  "id": "p921",
+  "model": "T30",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "T30铝板单片3个,红黑二极管各3个,压敏1个",
+  "imgkey": "p921"
+ },
+ {
+  "id": "p922",
+  "model": "SSAYEC432",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "电流30AMP",
+  "weight_kg": 0.25,
+  "imgkey": "p922"
+ },
+ {
+  "id": "p923",
+  "model": "330-25777",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "电流20AMP",
+  "weight_kg": 0.18,
+  "imgkey": "p923"
+ },
+ {
+  "id": "p924",
+  "model": "VT-5",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "压敏VT-5",
+  "weight_kg": 0.05,
+  "imgkey": "p924"
+ },
+ {
+  "id": "p925",
+  "model": "VT-6",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "压敏VT-6",
+  "weight_kg": 0.05,
+  "imgkey": "p925"
+ },
+ {
+  "id": "p926",
+  "model": "VT-7",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "压敏VT-7",
+  "weight_kg": 0.02,
+  "imgkey": "p926"
+ },
+ {
+  "id": "p927",
+  "model": "VT-8",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "压敏VT-8",
+  "weight_kg": 0.02,
+  "imgkey": "p927"
+ },
+ {
+  "id": "p928",
+  "model": "T18",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "美奥迪二极管整流轮T18",
+  "weight_kg": 0.55,
+  "imgkey": "p928"
+ },
+ {
+  "id": "p929",
+  "model": "VT-18",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "leory somer压敏 LSA40-1-036",
+  "weight_kg": 0.3,
+  "imgkey": "p929"
+ },
+ {
+  "id": "p930",
+  "model": "SQL100A",
+  "category": "Rectifier",
+  "brand": "",
+  "page": null,
+  "description": "60*100mm",
+  "imgkey": "p930"
+ },
+ {
+  "id": "p931",
+  "model": "OPS-Y2",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8NPT",
+  "weight_kg": 0.1,
+  "imgkey": "p931"
+ },
+ {
+  "id": "p932",
+  "model": "OPS-Y1",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8NPT",
+  "imgkey": "p932"
+ },
+ {
+  "id": "p933",
+  "model": "OPS-L1",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8NPT",
+  "imgkey": "p933"
+ },
+ {
+  "id": "p934",
+  "model": "OPS-L2",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8NPT",
+  "imgkey": "p934"
+ },
+ {
+  "id": "p935",
+  "model": "3015237-1",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8-27NPT\n0-8BAR \n250-50ohm",
+  "imgkey": "p935"
+ },
+ {
+  "id": "p936",
+  "model": "3015237-2",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "1/8-27NPT \n0-10BAR\n10-184ohm",
+  "imgkey": "p936"
+ },
+ {
+  "id": "p937",
+  "model": "TS-1/2",
+  "category": "Sensor",
+  "brand": "",
+  "page": null,
+  "description": "THREAD:1/2NPT\nMeasure Range:38-120'C\nProtection Threshold: 103'C",
+  "weight_kg": 0.06,
+  "imgkey": "p937"
+ },
+ {
+  "id": "p938",
+  "model": "BC-12-5A",
+  "category": "Charger",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "imgkey": "p938"
+ },
+ {
+  "id": "p939",
+  "model": "BAC06A 24V",
+  "category": "Charger",
+  "brand": "",
+  "page": null,
+  "description": "24V",
+  "weight_kg": 0.7,
+  "imgkey": "p939"
+ },
+ {
+  "id": "p940",
+  "model": "BAC06A 12V",
+  "category": "Charger",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "weight_kg": 0.65,
+  "imgkey": "p940"
+ },
+ {
+  "id": "p941",
+  "model": "BCC6A MKII",
+  "category": "Charger",
+  "brand": "",
+  "page": null,
+  "description": "24V",
+  "weight_kg": 0.5,
+  "imgkey": "p941"
+ },
+ {
+  "id": "p942",
+  "model": "BCC6A MKII",
+  "category": "Charger",
+  "brand": "",
+  "page": null,
+  "description": "12V",
+  "weight_kg": 0.5,
+  "imgkey": "p942"
+ },
+ {
+  "id": "p943",
+  "model": "VSQ3-100A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p943"
+ },
+ {
+  "id": "p944",
+  "model": "VSQ3-100A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P\nrocker switch",
+  "imgkey": "p944"
+ },
+ {
+  "id": "p945",
+  "model": "VSQ3-160A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p945"
+ },
+ {
+  "id": "p946",
+  "model": "VSQ3-160A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P\n2 In/2 Out",
+  "imgkey": "p946"
+ },
+ {
+  "id": "p947",
+  "model": "VSQ3-250A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p947"
+ },
+ {
+  "id": "p948",
+  "model": "VSQ3-400A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p948"
+ },
+ {
+  "id": "p949",
+  "model": "VSQ3-400A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P\n2 In/2 Out",
+  "imgkey": "p949"
+ },
+ {
+  "id": "p950",
+  "model": "VSQ3-630A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p950"
+ },
+ {
+  "id": "p951",
+  "model": "VSQ3-1000A",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p951"
+ },
+ {
+  "id": "p952",
+  "model": "VSQ2",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "2P",
+  "weight_kg": 0.95,
+  "imgkey": "p952"
+ },
+ {
+  "id": "p953",
+  "model": "VSQ2",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "3P",
+  "imgkey": "p953"
+ },
+ {
+  "id": "p954",
+  "model": "VSQ2",
+  "category": "ATS",
+  "brand": "",
+  "page": null,
+  "description": "4P",
+  "imgkey": "p954"
+ },
+ {
+  "id": "p955",
+  "model": "LS600R",
+  "category": "Heater",
+  "brand": "",
+  "page": null,
+  "description": "600W",
+  "weight_kg": 1.4
+ },
+ {
+  "id": "p956",
+  "model": "LS1000R",
+  "category": "Heater",
+  "brand": "",
+  "page": null,
+  "description": "1000W",
+  "weight_kg": 1.3,
+  "imgkey": "p956"
+ }
+]

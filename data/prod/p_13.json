@@ -221,7 +221,8 @@
   "category": "ATS",
   "brand": "AISIKAI",
   "page": 19,
-  "imgkey": "p806"
+  "imgkey": "p806",
+  "weight_kg": 6.5
  },
  {
   "id": "p809",
@@ -229,7 +230,8 @@
   "category": "ATS",
   "brand": "AISIKAI",
   "page": 19,
-  "imgkey": "p806"
+  "imgkey": "p806",
+  "weight_kg": 8.1
  },
  {
   "id": "p810",

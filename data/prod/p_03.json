@@ -61,7 +61,8 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p188"
+  "imgkey": "p188",
+  "weight_kg": 0.9
  },
  {
   "id": "p189",
@@ -69,7 +70,8 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p189"
+  "imgkey": "p189",
+  "weight_kg": 0.78
  },
  {
   "id": "p190",
@@ -109,7 +111,9 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p194"
+  "imgkey": "p194",
+  "description": "DSE7320 （优选）（有电池）",
+  "weight_kg": 0.9
  },
  {
   "id": "p195",
@@ -117,7 +121,9 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p195"
+  "imgkey": "p195",
+  "description": "有纽扣电池\n 非原装",
+  "weight_kg": 0.65
  },
  {
   "id": "p196",
@@ -133,7 +139,8 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p197"
+  "imgkey": "p197",
+  "weight_kg": 0.55
  },
  {
   "id": "p198",
@@ -181,7 +188,8 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p203"
+  "imgkey": "p203",
+  "description": "100% Original"
  },
  {
   "id": "p204",
@@ -197,7 +205,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p205"
+  "imgkey": "p205",
+  "description": "众智原装",
+  "weight_kg": 0.42
  },
  {
   "id": "p206",
@@ -205,7 +215,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p206"
+  "imgkey": "p206",
+  "description": "众智原装",
+  "weight_kg": 0.42
  },
  {
   "id": "p207",
@@ -213,7 +225,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p207"
+  "imgkey": "p207",
+  "description": "原装众智",
+  "weight_kg": 0.25
  },
  {
   "id": "p208",
@@ -221,7 +235,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p208"
+  "imgkey": "p208",
+  "description": "众智原装",
+  "weight_kg": 0.8
  },
  {
   "id": "p209",
@@ -229,7 +245,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p209"
+  "imgkey": "p209",
+  "description": "100% Original",
+  "weight_kg": 0.85
  },
  {
   "id": "p210",
@@ -261,7 +279,9 @@
   "category": "Controller",
   "brand": "SMARTGEN",
   "page": 9,
-  "imgkey": "p213"
+  "imgkey": "p213",
+  "description": "100% Original",
+  "weight_kg": 0.65
  },
  {
   "id": "p214",
