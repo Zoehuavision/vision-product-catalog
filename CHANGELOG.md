@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2 — 2026-12-28
+- Quote descriptions are now blank by default. Added an optional editable description field; only user-entered text is exported to the Excel quote and CSV.
+
 ## 0.6.1 — 2026-12-27
 - Fixed literal `\\n` characters between template button handlers that stopped the browser from parsing the page script; product matching and template actions now run again.
 
