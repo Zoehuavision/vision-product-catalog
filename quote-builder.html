@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
  .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.4 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.5 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -85,22 +85,52 @@ function modelDistance(a,b){
   }
   return prev[b.length];
 }
+function modelSearchForms(text){
+  const tokens=String(text||"").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  const forms=new Set();
+  const whole=norm(text);if(whole)forms.add(whole);
+  for(let start=0;start<tokens.length;start++){
+    let joined="";
+    for(let end=start;end<Math.min(tokens.length,start+4);end++){
+      joined+=tokens[end];
+      if(joined.length>=4)forms.add(joined);
+    }
+  }
+  return [...forms];
+}
+function exactMatches(row){
+  const forms=modelSearchForms(row.model);
+  let bestLength=0,matches=[];
+  for(const p of products){
+    const model=norm(p.model);if(model.length<4||!forms.includes(model))continue;
+    if(model.length>bestLength){bestLength=model.length;matches=[p]}
+    else if(model.length===bestLength)matches.push(p);
+  }
+  return matches;
+}
 function candidates(row){
-  const q=norm(row.model);
-  if(!q)return [];
-  const exact=products.filter(p=>norm(p.model)===q);
+  const exact=exactMatches(row);
   if(exact.length)return exact;
-  if(q.length<5)return [];
-  const maxDistance=q.length>=14?2:1;
-  return products.map(p=>({p,distance:modelDistance(q,norm(p.model))}))
-    .filter(x=>x.distance<=maxDistance)
-    .sort((a,b)=>a.distance-b.distance||Math.abs(norm(a.p.model).length-q.length)-Math.abs(norm(b.p.model).length-q.length))
+  const forms=modelSearchForms(row.model).filter(x=>x.length>=5);
+  if(!forms.length)return [];
+  const matches=[];
+  for(const p of products){
+    const model=norm(p.model);if(model.length<5)continue;
+    let distance=Infinity,formLength=0;
+    for(const form of forms){
+      const limit=Math.max(form.length,model.length)>=14?2:1;
+      const current=modelDistance(form,model);
+      if(current<=limit&&current<distance){distance=current;formLength=form.length}
+    }
+    if(distance<Infinity)matches.push({p,distance,lengthDelta:Math.abs(formLength-model.length)});
+  }
+  return matches.sort((a,b)=>a.distance-b.distance||a.lengthDelta-b.lengthDelta||norm(b.p.model).length-norm(a.p.model).length)
     .slice(0,5).map(x=>x.p);
 }
 function matchRows(){
   const lines=$("inputModels").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   rows=lines.map(parseLine).map(r=>{
-    const exact=products.filter(p=>norm(p.model)===norm(r.model));
+    const exact=exactMatches(r);
     if(exact.length===1)r.product=exact[0];
     return r;
   });
@@ -144,7 +174,7 @@ function exportCSV(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="报价草稿.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
-function makeInvoiceNo(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0"),n=String(Math.floor(Math.random()*1000)).padStart(3,"0");return "VC-"+y+"-"+m+"-"+d+"-"+n}
+function makeInvoiceNo(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0"),n=String(Math.floor(Math.random()*1000)).padStart(3,"0");return "VC"+y+m+d+n}
 $("quoteRef").value=makeInvoiceNo();$("quoteRef").dataset.auto="true";$("quoteRef").addEventListener("input",()=>{$("quoteRef").dataset.auto="false"});
 const templateDbName="vision-quote-template-library-v1";
 function openTemplateDB(){
