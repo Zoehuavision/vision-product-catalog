@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1 — 2026-12-27
+- Fixed literal `\\n` characters between template button handlers that stopped the browser from parsing the page script; product matching and template actions now run again.
+
 ## 0.6.0 — 2026-12-27
 - Added a browser-local USD and CNY template library; save each Excel template once and reuse it automatically by quote currency.
 - Added controls to replace saved templates without uploading them to the public repository.
