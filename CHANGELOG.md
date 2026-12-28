@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.3 — 2026-12-28
+- Replaced broad character-overlap suggestions with a strict edit-distance check: exact normalized models match directly, while fuzzy suggestions must be within one character change (two only for long models), capped at five.
+
 ## 0.6.2 — 2026-12-28
 - Quote descriptions are now blank by default. Added an optional editable description field; only user-entered text is exported to the Excel quote and CSV.
 
