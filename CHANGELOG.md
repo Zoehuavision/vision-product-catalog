@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.4 — 2026-12-28
+- Quantity parsing now accepts common suffixes such as `5pcs`, `5 pc`, `5unit`, and `5 pieces`, with spaces or comma/tab separators, plus the existing `× 5` format.
+
 ## 0.6.3 — 2026-12-28
 - Replaced broad character-overlap suggestions with a strict edit-distance check: exact normalized models match directly, while fuzzy suggestions must be within one character change (two only for long models), capped at five.
 
