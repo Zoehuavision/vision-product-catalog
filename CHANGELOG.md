@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — 2026-12-27
+- Translated the bulk quote builder interface, guidance, statuses and messages into Simplified Chinese.
+
+
 ## 0.4.1 — 2026-12-27
 - Reuse the catalog photo key for product variants that share a product image.
 
