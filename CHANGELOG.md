@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2026-12-27
+- Added a browser-local USD and CNY template library; save each Excel template once and reuse it automatically by quote currency.
+- Added controls to replace saved templates without uploading them to the public repository.
+
+
 ## 0.5.0 — 2026-12-27
 - Translated the bulk quote builder interface, guidance, statuses and messages into Simplified Chinese.
 

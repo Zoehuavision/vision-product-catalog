@@ -22,10 +22,10 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.card{padding:15px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}
 @media print{body{background:#fff}.photo-upload{display:none!important}.prod-photo{width:55px;height:48px;border:0}header{padding:10px 0;color:#000;background:#fff;border-bottom:1px solid #aaa}header a,#inputCard,.row-actions,.removeCol,footer{display:none!important}main{max-width:none;margin:0;padding:0}.card{border:0;box-shadow:none;padding:10px 0;margin:0}.card:not(#quoteCard){display:none}input,select{border:0;padding:0;background:transparent}table{min-width:0}td,th{font-size:10px;padding:5px 4px}.qty,.price{width:auto}.total{font-size:16px}}
-</style>
+ .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.5.0 · 模板和报价数据仅在此浏览器处理</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.0 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -45,15 +45,15 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 <div><label for="customer">客户公司 / 姓名</label><input id="customer" placeholder="客户名称"></div>
 <div><label for="quoteRef">发票编号（自动生成，可编辑）</label><input id="quoteRef" placeholder="VC-YYYY-MM-DD-000"></div>
 <div><label for="currency">货币</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CNY</option></select></div>
-<div><label for="validity">报价有效期（选填）</label><input id="validity" placeholder="例如：15天"></div><div><label for="shipping">运费（选填）</label><input id="shipping" type="number" min="0" step="0.01" placeholder="0"></div><div><label for="templateFile">选择 Excel 报价模板（.xlsx）</label><input id="templateFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div><div><label for="customerAddress">客户地址（选填）</label><input id="customerAddress"></div><div><label for="customerPhone">客户电话（选填）</label><input id="customerPhone"></div><div><label for="customerEmail">客户邮箱（选填）</label><input id="customerEmail"></div><div><label for="port">装运港（选填）</label><input id="port" placeholder="例如：中国福建福安"></div><div><label for="payment">付款方式（选填）</label><input id="payment" placeholder="例如：发货前付清"></div><div><label for="delivery">交货时间（选填）</label><input id="delivery" placeholder="例如：20个工作日"></div>
+<div><label for="validity">报价有效期（选填）</label><input id="validity" placeholder="例如：15天"></div><div><label for="shipping">运费（选填）</label><input id="shipping" type="number" min="0" step="0.01" placeholder="0"></div><div><label for="templateFile">选择报价模板文件（首次设置或更换模板）</label><input id="templateFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div><div class="template-library"><div class="row-actions"><button type="button" class="secondary" id="saveUsdTemplateBtn">保存当前文件为 USD 模板</button><button type="button" class="secondary" id="saveCnyTemplateBtn">保存当前文件为人民币模板</button></div><p class="muted" id="templateStatus">首次设置时，请分别选择并保存两种模板。保存内容只留在当前浏览器。</p></div><div><label for="customerAddress">客户地址（选填）</label><input id="customerAddress"></div><div><label for="customerPhone">客户电话（选填）</label><input id="customerPhone"></div><div><label for="customerEmail">客户邮箱（选填）</label><input id="customerEmail"></div><div><label for="port">装运港（选填）</label><input id="port" placeholder="例如：中国福建福安"></div><div><label for="payment">付款方式（选填）</label><input id="payment" placeholder="例如：发货前付清"></div><div><label for="delivery">交货时间（选填）</label><input id="delivery" placeholder="例如：20个工作日"></div>
 </div>
-<div class="notice">请在下方选择你的 USD 或人民币原始 Excel 模板。模板只在本浏览器中处理，不会上传。导出的文件会保留模板版式和固定图片，并插入产品图片，另存为新文件。</div>
+<div class="notice">首次设置时各保存一次 USD 和人民币模板。以后工具会按报价币种自动使用已保存模板，不用每次重新选择。模板只保存在这台电脑的当前浏览器，不会上传；更换模板时，选择新文件后再次保存覆盖即可。导出文件会保留模板版式和固定图片，并插入产品图片。</div>
 <div class="row-actions"><button id="excelBtn">填写 Excel 模板并插入产品图片</button><button class="secondary" id="exportBtn">下载 CSV</button><button class="secondary" id="printBtn">打印 / 另存为 PDF</button></div>
 <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>序号</th><th>客户型号</th><th>匹配产品 / 选择版本</th><th>产品图片</th><th>类别</th><th>数量</th><th>单价</th><th>金额</th><th class="removeCol"></th></tr></thead><tbody id="rows"><tr><td colspan="9" class="muted">请在上方粘贴型号清单，再点击“匹配产品”。</td></tr></tbody></table></div>
 <div class="total">合计 <span id="total">—</span></div>
 </section>
 </main>
-<footer>型号匹配和产品图片来自产品库。未匹配的型号会保留在草稿中供你核对；导出 Excel 前，请为每一项准备图片。</footer>
+<footer>模板保存在当前浏览器；如更换浏览器或清除浏览器数据，需要重新保存模板。未匹配型号和缺少图片的项目仍需手动核对。</footer>
 <script>
 const $=id=>document.getElementById(id);
 let products=[],rows=[],catalogPhotoIds=new Set();
@@ -129,6 +129,52 @@ function exportCSV(){
 
 function makeInvoiceNo(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0"),n=String(Math.floor(Math.random()*1000)).padStart(3,"0");return "VC-"+y+"-"+m+"-"+d+"-"+n}
 $("quoteRef").value=makeInvoiceNo();$("quoteRef").dataset.auto="true";$("quoteRef").addEventListener("input",()=>{$("quoteRef").dataset.auto="false"});
+const templateDbName="vision-quote-template-library-v1";
+function openTemplateDB(){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error("当前浏览器不支持本地模板保存"));return}
+  const request=indexedDB.open(templateDbName,1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("templates"))db.createObjectStore("templates",{keyPath:"currency"})};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error("本地模板库无法打开"));
+ });
+}
+async function getSavedTemplate(currency){
+ const db=await openTemplateDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("templates","readonly"),request=tx.objectStore("templates").get(currency);
+  request.onsuccess=()=>{db.close();resolve(request.result||null)};
+  request.onerror=()=>{db.close();reject(request.error||new Error("读取本地模板失败"))};
+ });
+}
+async function saveTemplateToBrowser(currency,file){
+ const data=await file.arrayBuffer(),db=await openTemplateDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("templates","readwrite");
+  tx.objectStore("templates").put({currency,name:file.name,type:file.type||"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",data,updatedAt:Date.now()});
+  tx.oncomplete=()=>{db.close();resolve()};
+  tx.onerror=()=>{db.close();reject(tx.error||new Error("保存模板失败"))};
+  tx.onabort=()=>{db.close();reject(tx.error||new Error("保存模板失败"))};
+ });
+}
+async function refreshTemplateStatus(){
+ const status=$("templateStatus");
+ try{
+  const [usd,cny]=await Promise.all([getSavedTemplate("USD"),getSavedTemplate("CNY")]);
+  status.textContent="USD 模板："+(usd?usd.name:"尚未保存")+"；人民币模板："+(cny?cny.name:"尚未保存")+
+   "。更换时选择新文件，再点对应保存按钮。";
+ }catch(err){status.textContent="当前浏览器无法读取本地模板库；仍可临时选择模板用于本次报价。"}
+}
+async function saveSelectedTemplate(currency){
+ const file=$("templateFile").files?.[0];
+ if(!file){alert("请先选择要保存的 .xlsx 模板文件。");return}
+ try{
+  await saveTemplateToBrowser(currency,file);
+  await refreshTemplateStatus();
+  $("templateFile").value="";
+  alert((currency==="USD"?"USD":"人民币")+"模板已保存到当前浏览器，以后报价时会自动使用。");
+ }catch(err){console.error(err);alert("模板未能保存在浏览器中。请检查浏览器空间，或继续每次临时选择文件。")}
+}
 function loadExcelJS(){
   if(window.ExcelJS)return Promise.resolve(window.ExcelJS);
   if(window.excelJsLoad)return window.excelJsLoad;
@@ -199,8 +245,11 @@ function setBuyerField(ws,labelAddress,value){
 function copyCellStyle(source,target){try{target.style=JSON.parse(JSON.stringify(source.style))}catch(e){}}
 async function exportExcel(){
  if(!rows.length){alert("请先粘贴客户型号清单并完成匹配。");return}
- const template=$("templateFile").files?.[0];
- if(!template){alert("请先选择 USD 或人民币原始 Excel 模板。");return}
+ const currency=$("currency").value;
+ let savedTemplate=null;try{savedTemplate=await getSavedTemplate(currency)}catch(err){}
+ const selectedTemplate=$("templateFile").files?.[0];
+ const template=savedTemplate?new Blob([savedTemplate.data],{type:savedTemplate.type}):selectedTemplate;
+ if(!template){alert((currency==="USD"?"USD":"人民币")+"模板尚未保存。请先选择对应模板并点击“保存当前文件为 "+(currency==="USD"?"USD":"人民币")+" 模板”。");return}
  const missing=rows.map((r,i)=>photoSource(r)?-1:i).filter(i=>i>=0);
  if(missing.length){alert("第 "+missing.map(i=>i+1).join(", ")+" 项缺少图片，无法导出。请为每一项添加图片。");return}
  const btn=$("excelBtn");btn.disabled=true;btn.textContent="正在填写模板并插入图片…";
@@ -271,7 +320,7 @@ $("clearBtn").addEventListener("click",()=>{$("inputModels").value="";rows=[];re
 $("currency").addEventListener("change",render);
 $("printBtn").addEventListener("click",()=>window.print());
 $("exportBtn").addEventListener("click",exportCSV);
-$("excelBtn").addEventListener("click",exportExcel);
+$("excelBtn").addEventListener("click",exportExcel);\n$("saveUsdTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("USD"));\n$("saveCnyTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("CNY"));\nrefreshTemplateStatus();
 async function loadCatalog(){
  try{
    const list=await (await fetch("data/plist.json")).json();
