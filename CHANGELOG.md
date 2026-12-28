@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5 — 2026-12-28
+- Invoice numbers now use the compact format `VCYYYYMMDD###` (for example `VC20261228375`).
+- Product matching can find a model inside a line with a category prefix, such as `AVR SX440 5pcs`, while retaining conservative typo suggestions.
+
 ## 0.6.4 — 2026-12-28
 - Quantity parsing now accepts common suffixes such as `5pcs`, `5 pc`, `5unit`, and `5 pieces`, with spaces or comma/tab separators, plus the existing `× 5` format.
 
