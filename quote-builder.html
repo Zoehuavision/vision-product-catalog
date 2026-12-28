@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
  .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.3 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.4 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -60,11 +60,15 @@ let products=[],rows=[],catalogPhotoIds=new Set();
 const norm=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 function parseLine(line){
   let model=line.trim(),qty=1;
+  const unitQty=/^(\d+(?:\.\d+)?)\s*(?:pcs?|units?|pieces?)?$/i;
   const fields=line.split(/[\t,;|]/).map(s=>s.trim()).filter(Boolean);
-  if(fields.length>1 && /^\d+(?:\.\d+)?$/.test(fields[fields.length-1])){
-    qty=Number(fields.pop());model=fields.join(" ").trim();
+  if(fields.length>1){
+    const amount=fields[fields.length-1].match(unitQty);
+    if(amount){qty=Number(amount[1]);fields.pop();model=fields.join(" ").trim();}
   }else{
-    const m=line.match(/^(.*?)\s+(?:x|×|\*)\s*(\d+(?:\.\d+)?)\s*$/i);
+    const multiplier=line.match(/^(.*?)\s+(?:x|×|\*)\s*(\d+(?:\.\d+)?)\s*(?:pcs?|units?|pieces?)?\s*$/i);
+    const withUnit=line.match(/^(.*?)\s+(\d+(?:\.\d+)?)\s*(?:pcs?|units?|pieces?)\s*$/i);
+    const m=multiplier||withUnit;
     if(m){model=m[1].trim();qty=Number(m[2]);}
   }
   return {original:line.trim(),model,qty:Number.isFinite(qty)&&qty>0?qty:1,product:null,manual:false,description:"",price:"",photoData:""};
