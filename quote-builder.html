@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
  .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.1 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.2 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -49,7 +49,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
 </div>
 <div class="notice">首次设置时各保存一次 USD 和人民币模板。以后工具会按报价币种自动使用已保存模板，不用每次重新选择。模板只保存在这台电脑的当前浏览器，不会上传；更换模板时，选择新文件后再次保存覆盖即可。导出文件会保留模板版式和固定图片，并插入产品图片。</div>
 <div class="row-actions"><button id="excelBtn">填写 Excel 模板并插入产品图片</button><button class="secondary" id="exportBtn">下载 CSV</button><button class="secondary" id="printBtn">打印 / 另存为 PDF</button></div>
-<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>序号</th><th>客户型号</th><th>匹配产品 / 选择版本</th><th>产品图片</th><th>类别</th><th>数量</th><th>单价</th><th>金额</th><th class="removeCol"></th></tr></thead><tbody id="rows"><tr><td colspan="9" class="muted">请在上方粘贴型号清单，再点击“匹配产品”。</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>序号</th><th>客户型号</th><th>匹配产品 / 选择版本</th><th>产品图片</th><th>类别</th><th>自定义描述（可留空）</th><th>数量</th><th>单价</th><th>金额</th><th class="removeCol"></th></tr></thead><tbody id="rows"><tr><td colspan="10" class="muted">请在上方粘贴型号清单，再点击“匹配产品”。</td></tr></tbody></table></div>
 <div class="total">合计 <span id="total">—</span></div>
 </section>
 </main>
@@ -67,7 +67,7 @@ function parseLine(line){
     const m=line.match(/^(.*?)\s+(?:x|×|\*)\s*(\d+(?:\.\d+)?)\s*$/i);
     if(m){model=m[1].trim();qty=Number(m[2]);}
   }
-  return {original:line.trim(),model,qty:Number.isFinite(qty)&&qty>0?qty:1,product:null,manual:false,price:"",photoData:""};
+  return {original:line.trim(),model,qty:Number.isFinite(qty)&&qty>0?qty:1,product:null,manual:false,description:"",price:"",photoData:""};
 }
 function similarity(a,b){
   if(!a||!b)return 0;
@@ -104,10 +104,11 @@ function render(){
     const p=r.product,amt=amount(r),photo=photoSource(r);
     const photoCell=(photo?'<img class="prod-photo" src="'+escapeHtml(photo)+'" alt="产品图片：'+escapeHtml(r.model)+'">':'<span class="muted">需要添加图片</span>')
       +'<label class="photo-upload">添加 / 更换图片<input type="file" accept="image/*" data-photo="'+i+'"></label>';
-    return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(r.model)+'<br>'+status+'</td><td>'+ (p?escapeHtml(p.model):'尚未确认匹配')+suggestions+'</td><td>'+photoCell+'</td><td>'+escapeHtml(p?.category||"—")+'</td><td><input class="qty" type="number" min="0.01" step="any" data-qty="'+i+'" value="'+r.qty+'"></td><td><input class="price" type="number" min="0" step="0.01" data-price="'+i+'" value="'+escapeHtml(r.price)+'" placeholder="输入"></td><td>'+(amt===null?'—':money(amt))+'</td><td class="removeCol"><button class="danger" data-remove="'+i+'">×</button></td></tr>';
+    return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(r.model)+'<br>'+status+'</td><td>'+ (p?escapeHtml(p.model):'尚未确认匹配')+suggestions+'</td><td>'+photoCell+'</td><td>'+escapeHtml(p?.category||"—")+'</td><td><input class="description" data-description="'+i+'" value="'+escapeHtml(r.description||"")+'" placeholder="按需填写"></td><td><input class="qty" type="number" min="0.01" step="any" data-qty="'+i+'" value="'+r.qty+'"></td><td><input class="price" type="number" min="0" step="0.01" data-price="'+i+'" value="'+escapeHtml(r.price)+'" placeholder="输入"></td><td>'+(amt===null?'—':money(amt))+'</td><td class="removeCol"><button class="danger" data-remove="'+i+'">×</button></td></tr>';
   }).join("");
   body.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{const p=products.find(x=>x.id===b.dataset.id);if(p){rows[+b.dataset.pick].product=p;rows[+b.dataset.pick].manual=true;render()}}));
   body.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{rows.splice(+b.dataset.remove,1);render()}));
+  body.querySelectorAll("[data-description]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.description].description=e.value.trim();render()}));
   body.querySelectorAll("[data-qty]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.qty].qty=Number(e.value)||0;render()}));
   body.querySelectorAll("[data-price]").forEach(e=>e.addEventListener("change",()=>{rows[+e.dataset.price].price=e.value;render()}));
   body.querySelectorAll("[data-photo]").forEach(e=>e.addEventListener("change",async()=>{const f=e.files?.[0];if(!f)return;try{rows[+e.dataset.photo].photoData=await fileToPngData(f);render()}catch(err){alert("无法读取这张图片，请改用 JPG 或 PNG 格式。")}}));
@@ -120,8 +121,8 @@ function updateTotal(){
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
 function exportCSV(){
-  const data=[["客户", $("customer").value],["报价编号",$("quoteRef").value],["货币",$("currency").value],["有效期",$("validity").value],[],["客户型号","产品型号","类别","品牌","数量","单价","金额","匹配状态"]];
-  rows.forEach(r=>data.push([r.model,r.product?.model||"",r.product?.category||"",r.product?.brand||"",r.qty,r.price,amount(r)??"",r.product?(r.manual?"手动确认":"完全匹配"):"需要核对"]));
+  const data=[["客户", $("customer").value],["报价编号",$("quoteRef").value],["货币",$("currency").value],["有效期",$("validity").value],[],["客户型号","产品型号","类别","自定义描述","品牌","数量","单价","金额","匹配状态"]];
+  rows.forEach(r=>data.push([r.model,r.product?.model||"",r.product?.category||"",r.description||"",r.product?.brand||"",r.qty,r.price,amount(r)??"",r.product?(r.manual?"手动确认":"完全匹配"):"需要核对"]));
   data.push([],["合计","",$("total").textContent]);
   const blob=new Blob(["\uFEFF"+data.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="报价草稿.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -284,7 +285,7 @@ async function exportExcel(){
    const r=rows[i],p=r.product||{},n=baseItemStart+i,price=Number(r.price);
    ws.getCell(n,1).value=i+1;ws.getCell(n,2).value=p.category||"需要核对";
    ws.getCell(n,3).value=p.model||r.model;
-   ws.getCell(n,4).value=(p.description?p.description+"\n":"")+"客户 model: "+r.model;
+   ws.getCell(n,4).value=(r.description||"").trim();
    ws.getCell(n,5).value=null;ws.getCell(n,6).value=Number(r.qty)||0;
    ws.getCell(n,7).value=r.price!==""&&Number.isFinite(price)?price:null;
    ws.getCell(n,8).value={formula:'IF(F'+n+'*G'+n+'=0,"",F'+n+'*G'+n+')'};
