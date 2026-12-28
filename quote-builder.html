@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
  .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.2 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.3 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -69,17 +69,29 @@ function parseLine(line){
   }
   return {original:line.trim(),model,qty:Number.isFinite(qty)&&qty>0?qty:1,product:null,manual:false,description:"",price:"",photoData:""};
 }
-function similarity(a,b){
-  if(!a||!b)return 0;
-  if(a.includes(b)||b.includes(a))return Math.min(a.length,b.length)/Math.max(a.length,b.length);
-  const aa=new Set(a),bb=new Set(b);let common=0;aa.forEach(c=>{if(bb.has(c))common++});
-  return (2*common)/(aa.size+bb.size);
+function modelDistance(a,b){
+  if(Math.abs(a.length-b.length)>2)return 3;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];
+    for(let j=1;j<=b.length;j++){
+      cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[b.length];
 }
 function candidates(row){
   const q=norm(row.model);
   if(!q)return [];
-  return products.map(p=>({p,score:similarity(q,norm(p.model))}))
-    .filter(x=>x.score>=.55).sort((a,b)=>b.score-a.score).slice(0,10).map(x=>x.p);
+  const exact=products.filter(p=>norm(p.model)===q);
+  if(exact.length)return exact;
+  if(q.length<5)return [];
+  const maxDistance=q.length>=14?2:1;
+  return products.map(p=>({p,distance:modelDistance(q,norm(p.model))}))
+    .filter(x=>x.distance<=maxDistance)
+    .sort((a,b)=>a.distance-b.distance||Math.abs(norm(a.p.model).length-q.length)-Math.abs(norm(b.p.model).length-q.length))
+    .slice(0,5).map(x=>x.p);
 }
 function matchRows(){
   const lines=$("inputModels").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
