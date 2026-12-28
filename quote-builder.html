@@ -25,7 +25,7 @@ button:hover,.button:hover{background:#094752}.secondary{background:#eaf0f3;colo
  .template-library{grid-column:1/-1}.template-library .row-actions{margin-top:8px}.template-library p{margin:8px 0 0}\n</style>
 </head>
 <body>
-<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.0 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
+<header><div><strong>VISION · 批量报价工具</strong><br><small>版本 0.6.1 · 模板只保存在当前浏览器</small></div><a href="./">← 返回产品目录</a></header>
 <main>
 <section class="card">
 <h1>把客户发来的型号清单整理成报价草稿</h1>
@@ -320,7 +320,10 @@ $("clearBtn").addEventListener("click",()=>{$("inputModels").value="";rows=[];re
 $("currency").addEventListener("change",render);
 $("printBtn").addEventListener("click",()=>window.print());
 $("exportBtn").addEventListener("click",exportCSV);
-$("excelBtn").addEventListener("click",exportExcel);\n$("saveUsdTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("USD"));\n$("saveCnyTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("CNY"));\nrefreshTemplateStatus();
+$("excelBtn").addEventListener("click",exportExcel);
+$("saveUsdTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("USD"));
+$("saveCnyTemplateBtn").addEventListener("click",()=>saveSelectedTemplate("CNY"));
+refreshTemplateStatus();
 async function loadCatalog(){
  try{
    const list=await (await fetch("data/plist.json")).json();
