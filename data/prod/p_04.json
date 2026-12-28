@@ -21,7 +21,9 @@
   "category": "Controller",
   "brand": "COMAP",
   "page": 10,
-  "imgkey": "p243"
+  "imgkey": "p243",
+  "description": "MRS10 国产",
+  "weight_kg": 0.45
  },
  {
   "id": "p244",
@@ -61,7 +63,8 @@
   "category": "Controller",
   "brand": "COMAP",
   "page": 10,
-  "imgkey": "p248"
+  "imgkey": "p248",
+  "weight_kg": 0.35
  },
  {
   "id": "p249",
@@ -69,7 +72,8 @@
   "category": "Governor",
   "brand": "GAC",
   "page": 11,
-  "imgkey": "p249"
+  "imgkey": "p249",
+  "weight_kg": 0.5
  },
  {
   "id": "p250",
@@ -221,7 +225,8 @@
   "category": "Governor",
   "brand": "GAC",
   "page": 11,
-  "imgkey": "p268"
+  "imgkey": "p268",
+  "weight_kg": 0.6
  },
  {
   "id": "p269",

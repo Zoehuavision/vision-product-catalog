@@ -45,7 +45,8 @@
   "category": "AVR",
   "brand": "MARATHON",
   "page": 4,
-  "imgkey": "p066"
+  "imgkey": "p066",
+  "weight_kg": 0.3
  },
  {
   "id": "p067",

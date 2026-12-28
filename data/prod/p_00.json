@@ -5,7 +5,8 @@
   "category": "AVR",
   "brand": "VISION",
   "page": 2,
-  "imgkey": "p001"
+  "imgkey": "p001",
+  "weight_kg": 0.25
  },
  {
   "id": "p002",
@@ -13,7 +14,8 @@
   "category": "AVR",
   "brand": "VISION",
   "page": 2,
-  "imgkey": "p002"
+  "imgkey": "p002",
+  "weight_kg": 0.3
  },
  {
   "id": "p003",
@@ -21,7 +23,8 @@
   "category": "AVR",
   "brand": "VISION",
   "page": 2,
-  "imgkey": "p003"
+  "imgkey": "p003",
+  "weight_kg": 0.55
  },
  {
   "id": "p004",
@@ -29,7 +32,8 @@
   "category": "AVR",
   "brand": "VISION",
   "page": 2,
-  "imgkey": "p004"
+  "imgkey": "p004",
+  "weight_kg": 0.52
  },
  {
   "id": "p005",
@@ -133,7 +137,8 @@
   "category": "AVR",
   "brand": "STAMFORD",
   "page": 3,
-  "imgkey": "p017"
+  "imgkey": "p017",
+  "weight_kg": 0.25
  },
  {
   "id": "p018",
@@ -149,7 +154,8 @@
   "category": "AVR",
   "brand": "STAMFORD",
   "page": 3,
-  "imgkey": "p019"
+  "imgkey": "p019",
+  "weight_kg": 0.55
  },
  {
   "id": "p020",
@@ -181,7 +187,8 @@
   "category": "AVR",
   "brand": "STAMFORD",
   "page": 3,
-  "imgkey": "p023"
+  "imgkey": "p023",
+  "weight_kg": 0.7
  },
  {
   "id": "p024",
@@ -197,7 +204,8 @@
   "category": "AVR",
   "brand": "STAMFORD",
   "page": 3,
-  "imgkey": "p025"
+  "imgkey": "p025",
+  "weight_kg": 0.33
  },
  {
   "id": "p026",
@@ -261,7 +269,8 @@
   "category": "AVR",
   "brand": "LEROY SOMER",
   "page": 3,
-  "imgkey": "p033"
+  "imgkey": "p033",
+  "weight_kg": 0.25
  },
  {
   "id": "p034",
@@ -269,7 +278,8 @@
   "category": "AVR",
   "brand": "LEROY SOMER",
   "page": 3,
-  "imgkey": "p034"
+  "imgkey": "p034",
+  "weight_kg": 0.55
  },
  {
   "id": "p035",
@@ -293,7 +303,8 @@
   "category": "AVR",
   "brand": "LEROY SOMER",
   "page": 3,
-  "imgkey": "p037"
+  "imgkey": "p037",
+  "weight_kg": 0.35
  },
  {
   "id": "p038",
@@ -301,7 +312,8 @@
   "category": "AVR",
   "brand": "LEROY SOMER",
   "page": 3,
-  "imgkey": "p038"
+  "imgkey": "p038",
+  "weight_kg": 0.3
  },
  {
   "id": "p039",
@@ -389,7 +401,8 @@
   "category": "AVR",
   "brand": "MECC ALTE",
   "page": 4,
-  "imgkey": "p049"
+  "imgkey": "p049",
+  "weight_kg": 0.3
  },
  {
   "id": "p050",
@@ -397,7 +410,8 @@
   "category": "AVR",
   "brand": "MECC ALTE",
   "page": 4,
-  "imgkey": "p050"
+  "imgkey": "p050",
+  "weight_kg": 0.52
  },
  {
   "id": "p051",
@@ -405,7 +419,9 @@
   "category": "AVR",
   "brand": "MECC ALTE",
   "page": 4,
-  "imgkey": "p051"
+  "imgkey": "p051",
+  "description": "带芯片",
+  "weight_kg": 0.3
  },
  {
   "id": "p052",
@@ -429,7 +445,8 @@
   "category": "AVR",
   "brand": "MARELLI",
   "page": 4,
-  "imgkey": "p054"
+  "imgkey": "p054",
+  "weight_kg": 0.7
  },
  {
   "id": "p055",
@@ -453,7 +470,9 @@
   "category": "AVR",
   "brand": "CAT",
   "page": 4,
-  "imgkey": "p057"
+  "imgkey": "p057",
+  "description": "VR6 (优选） 灰色电容",
+  "weight_kg": 1.5
  },
  {
   "id": "p058",

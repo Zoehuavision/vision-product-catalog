@@ -269,7 +269,8 @@
   "category": "AVR",
   "brand": "WELDING GENERATOR",
   "page": 7,
-  "imgkey": "p154"
+  "imgkey": "p154",
+  "weight_kg": 0.18
  },
  {
   "id": "p155",
@@ -461,7 +462,8 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p178"
+  "imgkey": "p178",
+  "weight_kg": 0.46
  },
  {
   "id": "p179",
@@ -477,6 +479,7 @@
   "category": "Controller",
   "brand": "DEEP SEA",
   "page": 8,
-  "imgkey": "p180"
+  "imgkey": "p180",
+  "weight_kg": 0.47
  }
 ]
