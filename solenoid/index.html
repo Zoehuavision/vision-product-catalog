@@ -294,13 +294,13 @@ footer .k{font-size:var(--text-sm);color:var(--c-text-3);letter-spacing:.14em;te
 <script src="data-3.js"></script>
 <script>
 const SERIES = window.SERIES, CATS = window.CATS;
-const IMGCODE = window.IMGCODE || [], BRANDS = window.BRANDS || [], PBRAND = window.PBRAND || [];
+const IMGFILE = window.IMGFILE || [], BRANDS = window.BRANDS || [], PBRAND = window.PBRAND || [];
 
 const DATA = (window.RAW || []).map(function (r, i) {
   return { i: i, c: r[0], cat: CATS[r[1]], s: r[2].map(function (j) { return SERIES[j]; }),
            p12: r[3], p24: r[4], r12: r[5], r24: r[6], app: r[7], note: r[8],
            brands: PBRAND[i] || [],
-           img: IMGCODE[i] ? 'https://aka.doubaocdn.com/s/' + IMGCODE[i] : '' };
+           img: IMGFILE[i] ? 'img/' + IMGFILE[i] : '' };
 });
 
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
